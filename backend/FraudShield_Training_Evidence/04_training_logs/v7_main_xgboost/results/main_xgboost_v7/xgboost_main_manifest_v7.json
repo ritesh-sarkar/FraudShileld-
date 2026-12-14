@@ -1,0 +1,26 @@
+{
+  "model": "Main XGBoost Transaction V7",
+  "train_rows": 341708,
+  "train_positive": 152,
+  "validation_rows": 84081,
+  "validation_positive": 42,
+  "test_rows": 170004,
+  "test_positive": 88,
+  "test_average_precision": 0.3910602987108203,
+  "test_roc_auc": 0.9573150717252802,
+  "best_iteration": 99,
+  "training_seconds": 2.4316463470458984,
+  "scale_pos_weight": 2247.0789473684213,
+  "validation_thresholds": {
+    "validation_max_f1": 0.9229936003684998,
+    "validation_fpr_le_1pct": 0.9024186134338379,
+    "validation_fpr_le_0_5pct": 0.9096522331237793
+  },
+  "demo_review_thresholds": {
+    "verify_95th_negative_percentile": 0.4727059006690979,
+    "hold_99th_negative_percentile": 0.8949389457702637
+  },
+  "label_caveat": "AMLSim SAR labels are synthetic AML-typology proxies, not verified real-world fraud labels.",
+  "score_caveat": "XGBoost raw score is a ranking score, not a calibrated real-world fraud probability.",
+  "split_caveat": "Train seeds 11,23,37,42; validation seed 51; test seeds 73,97."
+}

@@ -1,0 +1,30 @@
+{
+  "accounts_rows": 10122,
+  "transactions_rows": 849855,
+  "post_context_transactions": 595793,
+  "node_accounts_by_role": {
+    "train": 5784,
+    "test": 2892,
+    "validation": 1446
+  },
+  "transactions_by_role": {
+    "train": 487012,
+    "test": 242313,
+    "validation": 120530
+  },
+  "post_context_transactions_by_role": {
+    "train": 341708,
+    "test": 170004,
+    "validation": 84081
+  },
+  "edge_mlp_v5_positive_training_rows": 152,
+  "edge_mlp_v5_negative_pool_rows": 341556,
+  "edge_mlp_v5_negative_sampled_rows": 15200,
+  "edge_mlp_v5_sampled_training_rows": 15352,
+  "node_groupkfold_mapping": {
+    "11": 4,
+    "23": 3,
+    "37": 2,
+    "42": 1
+  }
+}

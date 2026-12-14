@@ -1,0 +1,56 @@
+{
+  "project": "FraudShield Transaction",
+  "experiment": "Multi-seed account and edge benchmark V5",
+  "created_utc": "2026-11-19T06:19:50.687135+00:00",
+  "dataset": "IBM AMLSim 1K multi-seed synthetic AML simulation",
+  "parameter_set": "1K",
+  "amlsim_commit": "7338a4bcb1af9bcfea2201ad7daccfe2a4d569ca",
+  "context_end_utc": "2017-06-07T00:00:00+00:00",
+  "train_seeds": [
+    42,
+    11,
+    23,
+    37
+  ],
+  "validation_seeds": [
+    51
+  ],
+  "test_seeds": [
+    73,
+    97
+  ],
+  "counts": {
+    "accounts": 10122,
+    "transactions_total": 849855,
+    "context_transactions": 254062,
+    "post_context_transactions": 595793,
+    "sar_member_accounts": 530,
+    "sar_transactions_total": 460,
+    "post_context_sar_transactions": 282,
+    "test_accounts": 2892,
+    "test_sar_accounts": 151,
+    "test_post_context_transactions": 170004,
+    "test_post_context_sar_transactions": 88
+  },
+  "node_models": {
+    "selected_baseline": "ExtraTrees",
+    "baseline_threshold_validation_max_f1": 0.3061068632910344,
+    "graphsage_selected_model_seed": 2025,
+    "graphsage_best_epoch": 74,
+    "graphsage_validation_ap": 0.16931046735236058,
+    "graphsage_threshold_validation_max_f1": 0.6589615345001221
+  },
+  "edge_model": {
+    "model": "GraphSAGE historical node embeddings + MLP edge classifier",
+    "selected_epoch": 12,
+    "training_negative_positive_ratio_after_sampling": 100.0,
+    "validation_ap": 0.011206791981306979,
+    "threshold_max_f1": 0.933806300163269,
+    "threshold_fpr_le_1pct": 0.8311558961868286,
+    "threshold_fpr_le_0_5pct": 0.8524608612060547
+  },
+  "label_caveat": "AMLSim SAR labels are synthetic AML/typology proxy labels, not verified real-world fraud or money-mule ground truth.",
+  "generalization_caveat": "Held-out seeds test stochastic simulation generalization within the same AMLSim 1K parameter configuration, not generalization to actual banks or different populations.",
+  "edge_sampling_caveat": "Edge MLP training negatives are down-sampled to at most 100:1. Validation and test retain their natural prevalence; thresholds are selected on validation only.",
+  "score_caveat": "Training account risk scores are in-sample. Only held-out test metrics represent independent evaluation."
+}

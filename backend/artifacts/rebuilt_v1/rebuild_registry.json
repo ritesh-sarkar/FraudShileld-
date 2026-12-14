@@ -1,0 +1,60 @@
+{
+  "rebuild_version": "rebuilt_v1",
+  "status": "RECONSTRUCTED",
+  "created_utc": "2026-12-12T19:19:05.863615+00:00",
+  "artifact": "artifacts\\rebuilt_v1\\isolation_forest_rebuilt_v1.joblib",
+  "artifact_sha256": "ff7ff5df9b03f24e7a40fecbba980acf638e9241fea8a3a47df85f33a4eb0b64",
+  "fit_transaction_ids": "artifacts\\rebuilt_v1\\fit_transaction_ids.csv",
+  "fit_transaction_ids_sha256": "d3dd4e36c030792c5a567b9dcd6df5b82daa0540f671c8ecc1094f9898e3fa84",
+  "reference_scores": "artifacts\\rebuilt_v1\\reference_scores_sorted.npy",
+  "reference_scores_sha256": "e0ea926ae97240605451098c0132e92e20a920ea2b7fd8f8375aa969d5857654",
+  "reference_population_count": 60000,
+  "feature_schema": [
+    "log_amount",
+    "s_prior_count_log",
+    "r_prior_count_log",
+    "p_prior_count_log",
+    "amount_vs_s_prior_avg",
+    "amount_vs_r_prior_avg",
+    "amount_vs_p_prior_avg",
+    "amount_to_sender_deposit",
+    "amount_to_receiver_deposit",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos"
+  ],
+  "training_seeds": [
+    11,
+    23,
+    37,
+    42
+  ],
+  "validation_seeds": [
+    51
+  ],
+  "test_seeds": [
+    73,
+    97
+  ],
+  "context_cutoff": "2017-06-07T00:00:00Z",
+  "source_transaction_dataset": "FraudShield_Training_Evidence\\02_source_data\\transactions_all_seeds.csv",
+  "source_transaction_dataset_sha256": "2919641f7826a3aabdb20368032b32489ac9f940b31ce7d68ea5fec7273e9a5e",
+  "source_accounts_dataset": "FraudShield_Training_Evidence\\02_source_data\\accounts_all_seeds.csv",
+  "source_accounts_dataset_sha256": "060cdae9988308030e163ba71a555187649bd9f8a8f59923de42447fde449155",
+  "model_config": {
+    "n_estimators": 160,
+    "contamination": 0.01,
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "sampling_method": "numpy.random.default_rng(42).choice(size=60000, replace=False)",
+  "historical_v1_reference_status": "UNVERIFIED",
+  "software_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  }
+}

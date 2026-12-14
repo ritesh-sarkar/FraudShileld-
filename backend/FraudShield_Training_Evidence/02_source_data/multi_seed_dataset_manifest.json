@@ -1,0 +1,97 @@
+{
+  "project": "FraudShield Transaction",
+  "dataset": "IBM AMLSim 1K multi-seed synthetic AML simulation",
+  "repository": "https://github.com/IBM/AMLSim.git",
+  "branch": "master",
+  "commit": "7338a4bcb1af9bcfea2201ad7daccfe2a4d569ca",
+  "parameter_set": "1K",
+  "total_steps": 720,
+  "context_end_utc": "2017-06-07T00:00:00Z",
+  "train_seeds": [
+    42,
+    11,
+    23,
+    37
+  ],
+  "validation_seeds": [
+    51
+  ],
+  "test_seeds": [
+    73,
+    97
+  ],
+  "seed_split_policy": "Hold out complete simulation seeds; do not randomly split accounts across seeds.",
+  "id_policy": "All account and transaction IDs are namespaced as seed{n}::{original_id}.",
+  "total_accounts": 10122,
+  "total_transactions": 849855,
+  "total_valid_edges": 849855,
+  "total_sar_member_accounts": 530,
+  "total_sar_transactions": 460,
+  "per_seed_summary": [
+    {
+      "simulation_seed": 11,
+      "split_role": "train",
+      "accounts": 1446,
+      "sar_member_accounts": 86,
+      "transactions": 122094,
+      "sar_transactions": 77,
+      "valid_edges": 122094
+    },
+    {
+      "simulation_seed": 23,
+      "split_role": "train",
+      "accounts": 1446,
+      "sar_member_accounts": 72,
+      "transactions": 122972,
+      "sar_transactions": 64,
+      "valid_edges": 122972
+    },
+    {
+      "simulation_seed": 37,
+      "split_role": "train",
+      "accounts": 1446,
+      "sar_member_accounts": 70,
+      "transactions": 120371,
+      "sar_transactions": 61,
+      "valid_edges": 120371
+    },
+    {
+      "simulation_seed": 42,
+      "split_role": "train",
+      "accounts": 1446,
+      "sar_member_accounts": 81,
+      "transactions": 121575,
+      "sar_transactions": 70,
+      "valid_edges": 121575
+    },
+    {
+      "simulation_seed": 51,
+      "split_role": "validation",
+      "accounts": 1446,
+      "sar_member_accounts": 70,
+      "transactions": 120530,
+      "sar_transactions": 64,
+      "valid_edges": 120530
+    },
+    {
+      "simulation_seed": 73,
+      "split_role": "test",
+      "accounts": 1446,
+      "sar_member_accounts": 79,
+      "transactions": 121454,
+      "sar_transactions": 65,
+      "valid_edges": 121454
+    },
+    {
+      "simulation_seed": 97,
+      "split_role": "test",
+      "accounts": 1446,
+      "sar_member_accounts": 72,
+      "transactions": 120859,
+      "sar_transactions": 59,
+      "valid_edges": 120859
+    }
+  ],
+  "label_caveat": "AMLSim SAR labels are synthetic AML/typology proxy labels, not verified real-world fraud or money-mule ground truth.",
+  "generalization_caveat": "Different random seeds test stochastic simulation generalization under the same 1K parameter configuration; they do not prove generalization to different bank populations or real banking data."
+}

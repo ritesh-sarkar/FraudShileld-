@@ -3,13 +3,12 @@
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import ProgressBar from '@/components/ui/ProgressBar';
-import { getDecisionRecommendation } from '@/lib/risk-engine';
 import { getRiskConfig } from '@/lib/utils';
 
 function riskVariant(level) {
   if (level === 'CRITICAL') return 'critical';
   if (level === 'HIGH') return 'high';
-  if (level === 'MEDIUM') return 'warning';
+  if (level === 'MEDIUM' || level === 'SUSPICIOUS') return 'warning';
   return 'success';
 }
 
@@ -19,14 +18,13 @@ export default function RiskAnalysis({ transaction, normalizedPrediction }) {
   const score = normalizedPrediction?.prediction?.riskScore ?? transaction.riskScore;
   const probability = normalizedPrediction?.prediction?.fraudProbability ?? Number((score / 100).toFixed(2));
   const riskLevel = normalizedPrediction?.prediction?.riskLevel ?? transaction.riskLevel;
-  const verdict = normalizedPrediction?.prediction?.prediction ?? (score >= 70 ? 'FRAUD' : 'REVIEW');
+  const verdict = normalizedPrediction?.prediction?.prediction ?? transaction.status;
   const riskMeta = getRiskConfig(riskLevel);
-  const recommendation = getDecisionRecommendation(score);
 
   return (
     <Card
       title="Risk Assessment"
-      subtitle="Normalized fraud score and recommended triage posture (prototype rules + GNN stub)"
+      subtitle="Backend-derived synthetic risk score and simulation-only posture"
       action={<Badge variant={riskVariant(riskLevel)}>{riskMeta.label}</Badge>}
     >
       <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
@@ -62,24 +60,26 @@ export default function RiskAnalysis({ transaction, normalizedPrediction }) {
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-medium text-[#64748B]">Decision Recommendation</span>
-              <Badge variant={riskVariant(recommendation.tone)} mono>
+              <Badge variant={riskVariant(riskLevel)} mono>
                 {verdict}
               </Badge>
             </div>
             <div className="font-display text-sm font-semibold text-[#0F172A]">
-              {recommendation.label}
+              Backend simulation decision
             </div>
-            <p className="text-xs leading-relaxed text-[#475569]">{recommendation.summary}</p>
+            <p className="text-xs leading-relaxed text-[#475569]">
+              This score and status come from the configured backend fixture or model workflow.
+            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 border-t border-[#E2E8F0] pt-3 text-xs">
             <div>
               <div className="text-[11px] text-[#64748B]">Active Scoring Source</div>
-              <div className="mt-0.5 font-mono font-medium text-[#0284C7]">GNN Edge Classifier</div>
+              <div className="mt-0.5 font-mono font-medium text-[#0284C7]">Backend response</div>
             </div>
             <div>
               <div className="text-[11px] text-[#64748B]">Model Maturity</div>
-              <div className="mt-0.5 font-mono text-[#0F172A]">Prototype Adapter</div>
+              <div className="mt-0.5 font-mono text-[#0F172A]">SIMULATION_ONLY</div>
             </div>
           </div>
         </div>

@@ -7,7 +7,6 @@ import { MODEL_STATUSES } from '@/lib/constants';
 
 function statusBadgeVariant(statusKey) {
   if (statusKey === 'prototype') return 'cyan';
-  if (statusKey === 'mock_prediction') return 'violet';
   if (statusKey === 'integration_pending') return 'warning';
   return 'neutral';
 }
@@ -16,9 +15,9 @@ export default function ModelPredictions({ models = [] }) {
   return (
     <Card
       title="Model Predictions"
-      subtitle="Multi-model architecture slots — only GNN Edge Classifier currently has a confirmed working prototype"
+      subtitle="Runtime model outputs returned by the backend, if available"
       noPadding
-      action={<Badge variant="cyan">1 Prototype · 4 Pending/Mock</Badge>}
+      action={<Badge variant="cyan">{models.length} Backend Result(s)</Badge>}
     >
       <div className="divide-y divide-[#F1F5F9]">
         {models.map((model) => {
@@ -65,7 +64,7 @@ export default function ModelPredictions({ models = [] }) {
                 <div className="mt-2.5 flex items-center gap-3">
                   <ProgressBar
                     value={model.score}
-                    tone={model.status === 'mock_prediction' ? 'violet' : 'auto'}
+                    tone="auto"
                     className="flex-1"
                   />
                   <span className="text-[11px] text-[#64748B] shrink-0">

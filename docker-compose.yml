@@ -1,0 +1,33 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      FRAUDSHIELD_TRUSTED_REPLAY_CONTEXT_FILE: /app/backend/training_outputs/replay_contexts/replay_seed11_36419.json
+      FRAUDSHIELD_LIVE_DB: /app/backend/backend/data/live.sqlite3
+      FRAUDSHIELD_WRITE_TOKEN: fraudshield-demo-local
+      FRAUDSHIELD_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    volumes:
+      - fraudshield_live_data:/app/backend/backend/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+        NEXT_PUBLIC_API_MODE: backend
+        NEXT_PUBLIC_FRAUDSHIELD_WRITE_TOKEN: fraudshield-demo-local
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  fraudshield_live_data:

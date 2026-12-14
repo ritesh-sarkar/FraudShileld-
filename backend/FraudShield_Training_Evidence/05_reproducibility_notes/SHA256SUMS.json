@@ -1,0 +1,217 @@
+[
+  {
+    "path": "01_training_scripts/05_amlsim_multi_seed_dataset_builder_FIXED.ipynb",
+    "size_bytes": 72567,
+    "sha256": "3ec170a23f445b892819ba475f317534ae65284edfc9f5860ae8e7c0cb5a8486"
+  },
+  {
+    "path": "01_training_scripts/06_multiseed_gnn_benchmark_v5.ipynb",
+    "size_bytes": 59101,
+    "sha256": "48e9813f6b92608fbd484a549b553a22c0c6c607a128edc2eb26a006e626e563"
+  },
+  {
+    "path": "01_training_scripts/07_fraudshield_xgboost_baseline_prototype.ipynb",
+    "size_bytes": 27156,
+    "sha256": "6becc38d5ee326d0f66371a2ff74c5febd835acb2f566fe7ae7ebecf9c74205b"
+  },
+  {
+    "path": "01_training_scripts/08_main_xgboost_transaction_v7.ipynb",
+    "size_bytes": 31302,
+    "sha256": "d509a846479d2d1fc424628b3f039eefa0eff382d8c4f6d3602dda217b2bd835"
+  },
+  {
+    "path": "01_training_scripts/ISOLATION_FOREST_TRAINING_SOURCE_STATUS.md",
+    "size_bytes": 776,
+    "sha256": "63e0f6201fc85c683e2c789f299eab50ceaa095369bfa4582033efca3b4c008c"
+  },
+  {
+    "path": "02_source_data/SOURCE_DATA_README.md",
+    "size_bytes": 668,
+    "sha256": "f0dac1263318b029cec6747ccb7fdffa88abf0cf72d2fe36579011c74362607d"
+  },
+  {
+    "path": "02_source_data/accounts_all_seeds.csv",
+    "size_bytes": 760119,
+    "sha256": "060cdae9988308030e163ba71a555187649bd9f8a8f59923de42447fde449155"
+  },
+  {
+    "path": "02_source_data/multi_seed_dataset_manifest.json",
+    "size_bytes": 2722,
+    "sha256": "13c5799a88202102bdb60e047f068765f7823346a24b5b401052b745d768aa4d"
+  },
+  {
+    "path": "02_source_data/multi_seed_summary.csv",
+    "size_bytes": 339,
+    "sha256": "5a6194dc747bae2fdf722af24ba5aeb36f45428144a959fee9e4e32b41bf0552"
+  },
+  {
+    "path": "02_source_data/transactions_all_seeds.csv",
+    "size_bytes": 113701195,
+    "sha256": "2919641f7826a3aabdb20368032b32489ac9f940b31ce7d68ea5fec7273e9a5e"
+  },
+  {
+    "path": "02_source_data/valid_edges_all_seeds.csv",
+    "size_bytes": 94389227,
+    "sha256": "309835b59b34ffcdc9347504437ae1c423c2372f90a2c6aff3eeb77f7cdfe74b"
+  },
+  {
+    "path": "03_sampling_ids/account_split_ids_v5.csv",
+    "size_bytes": 332117,
+    "sha256": "398af41eb5519912d5df6f77b4002a43ce7bf11cc1f0729b0e649b01c35cd20f"
+  },
+  {
+    "path": "03_sampling_ids/graphsage_edge_mlp_v5_train_sample_ids.csv",
+    "size_bytes": 1005741,
+    "sha256": "804e3165f37843185534ab15b1658731cbf36f93f84663aa482e5d251b48cca3"
+  },
+  {
+    "path": "03_sampling_ids/sampling_ids_manifest.json",
+    "size_bytes": 1330,
+    "sha256": "9f63027f2e9ee08d96d1d8d417e873760cc04d54268ddc4f52482fa4fa09a2a2"
+  },
+  {
+    "path": "03_sampling_ids/transaction_split_ids_v5_v7.csv",
+    "size_bytes": 40805121,
+    "sha256": "6833ccff16509388032940f38c1cd06be5bdea50ded9d4e6ba1e53dd4718d038"
+  },
+  {
+    "path": "03_sampling_ids/xgboost_v7_prediction_split_ids.csv",
+    "size_bytes": 15295149,
+    "sha256": "68958ccc3eac10f00ff329bd88f18925e71772fe24d1690a6f50262f080626ef"
+  },
+  {
+    "path": "04_training_logs/TRAINING_LOG_AVAILABILITY.md",
+    "size_bytes": 1244,
+    "sha256": "1fb7d8be78a58434c208a97b232d56ff47c8b75b1f4e13b0488418374db2168f"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/edge_model_metrics_v5.csv",
+    "size_bytes": 790,
+    "sha256": "0b08b1ab714fcd6d366f9467dc6d07ab2eb29c72545d6e7b0135ed1904b2777e"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/edge_test_metrics_by_seed_v5.csv",
+    "size_bytes": 914,
+    "sha256": "3090087637a692c6a148fbb54b1cb2e0f595c8019b5d014800e6251301d7858d"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/edge_test_predictions_v5.csv",
+    "size_bytes": 16621252,
+    "sha256": "df2420f8e71be6f62b889fd717bdb415777411c6e7b8800a291cca702cfa2586"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/edge_thresholds_v5.csv",
+    "size_bytes": 139,
+    "sha256": "bd06e6c382a08edb26521da92fece1c18485f95f027a29d548875e1b8a28dda4"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/edge_training_history_v5.csv",
+    "size_bytes": 851,
+    "sha256": "a839b974e3a82be5ac24ccda66a8b7c3944aa58f66caf181aef30e42d8d9b78e"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/graphsage_node_seed_validation_v5.csv",
+    "size_bytes": 121,
+    "sha256": "61398422bc974337cbaf81d7223d18f8e5f88d31e69b736bc2cd852da37ed633"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/node_grouped_cv_folds_v5.csv",
+    "size_bytes": 342,
+    "sha256": "16194e8d8172f280aaab7c7f54e4a061a39c98d9214833e1cff72a47885be9f1"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/node_grouped_cv_summary_v5.csv",
+    "size_bytes": 118,
+    "sha256": "9c1c916bfdae450675c77d610f09c5fb0d4653a78452755e818804343041ea26"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/node_model_benchmark_metrics_v5.csv",
+    "size_bytes": 785,
+    "sha256": "98b7059b4dd74e67b24625b882c0aedc6f7e0053696dfee4d03c6314fc342a12"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/node_test_metrics_by_seed_v5.csv",
+    "size_bytes": 814,
+    "sha256": "06343c46bc79e9fa30f39cec876534151c10e1638f0d1541f679a3ee9e6855f6"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/node_test_predictions_v5.csv",
+    "size_bytes": 164292,
+    "sha256": "5a3d391129196bdf3d631508248ece1c50757cab47709ed133d108b3d9aa9721"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/topk_review_queue_metrics_v5.csv",
+    "size_bytes": 707,
+    "sha256": "07325d557efff596a86dd0ea31ad64a83cc41add034b472028aa3c5d59c578f1"
+  },
+  {
+    "path": "04_training_logs/v5_gnn_extratrees/v5_run_manifest.json",
+    "size_bytes": 2239,
+    "sha256": "dd19ac72e4e40d85519840b1be85dca45ad6042fc888f3a08f9c1c04ac13675d"
+  },
+  {
+    "path": "04_training_logs/v6_xgboost_prototype/test_metrics_by_seed_v6.csv",
+    "size_bytes": 245,
+    "sha256": "837c5978981bb6408b9bce0956f2863ee9ea262d653faadc02e95273a520a749"
+  },
+  {
+    "path": "04_training_logs/v6_xgboost_prototype/top_100_demo_transactions_v6.csv",
+    "size_bytes": 8578,
+    "sha256": "20a9663429b778c5639e31c46570948f0561af1c2718c76943e5c0a615d71f7e"
+  },
+  {
+    "path": "04_training_logs/v6_xgboost_prototype/xgboost_feature_importance_v6.csv",
+    "size_bytes": 724,
+    "sha256": "605686a604764f3ea675baacce7485301ab944784651c46c492870da6b5d1ae8"
+  },
+  {
+    "path": "04_training_logs/v6_xgboost_prototype/xgboost_transaction_predictions_v6.csv",
+    "size_bytes": 16169449,
+    "sha256": "1ace902f67481765645047825c49174af6ee035cc0ae83f9a7369f701c67b301"
+  },
+  {
+    "path": "04_training_logs/v7_main_xgboost/logs/main_xgboost_v7/xgboost_training_history_v7.json",
+    "size_bytes": 5360,
+    "sha256": "76e0ca738c4e2c109ed1af6a8ca6c689db9674dd59af0ba2830901c3c11c9181"
+  },
+  {
+    "path": "04_training_logs/v7_main_xgboost/results/main_xgboost_v7/top_1000_demo_review_queue_v7.csv",
+    "size_bytes": 85241,
+    "sha256": "d439e5cb6fbe8c7dc6cb0cc80e01e3e83434eaabbcec76d58de2729e6a7be982"
+  },
+  {
+    "path": "04_training_logs/v7_main_xgboost/results/main_xgboost_v7/xgboost_feature_importance_v7.csv",
+    "size_bytes": 833,
+    "sha256": "de3b4f8b75c86e7cdc34faaaad1cf81575edb8e82d2215adfa1fc36c405021b3"
+  },
+  {
+    "path": "04_training_logs/v7_main_xgboost/results/main_xgboost_v7/xgboost_main_manifest_v7.json",
+    "size_bytes": 1023,
+    "sha256": "a002ebf6deb9ad1c667598c08c5814bf9d04401cdbf7f69f0198c18c9ade5bc0"
+  },
+  {
+    "path": "04_training_logs/v7_main_xgboost/results/main_xgboost_v7/xgboost_review_queue_metrics_v7.csv",
+    "size_bytes": 262,
+    "sha256": "cc10e086366a07801a556e6913190bfa56353a55f167ff6dbabaaa97c11ab736"
+  },
+  {
+    "path": "04_training_logs/v7_main_xgboost/results/main_xgboost_v7/xgboost_test_metrics_by_seed_v7.csv",
+    "size_bytes": 507,
+    "sha256": "b8f1d9e0d7c294221181f9d6b6a89cbd208cf64eb57715b7977a6a7f45ccce32"
+  },
+  {
+    "path": "04_training_logs/v7_main_xgboost/results/main_xgboost_v7/xgboost_test_operating_points_v7.csv",
+    "size_bytes": 556,
+    "sha256": "a025a134c3b23ab8d5f4fdc3770614ac3868704418c2fc01508b8b1fcc5a368a"
+  },
+  {
+    "path": "04_training_logs/v7_main_xgboost/results/main_xgboost_v7/xgboost_test_predictions_v7.csv",
+    "size_bytes": 16880033,
+    "sha256": "4a10481aa8c0d7689b560b94ce4dd4d55266b0f362d1f49cccc17ce3f213ee74"
+  },
+  {
+    "path": "README.md",
+    "size_bytes": 3225,
+    "sha256": "f01a053f61beb8d17ff8d5c6f49faf8d03ff9966054a2b42371e6083962292f6"
+  }
+]

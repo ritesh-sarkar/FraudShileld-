@@ -31,7 +31,7 @@ export default function Sidebar({
   onToggleCollapse,
   mobileOpen = false,
   onCloseMobile,
-  criticalCount = 0,
+  highRiskCount = 0,
   onOpenSettings,
   onOpenProfile,
   onOpenSystemStatus,
@@ -98,7 +98,7 @@ export default function Sidebar({
         {NAVIGATION_ITEMS.map((item) => {
           const Icon = NAV_ICONS[item.id] || LayoutDashboard;
           const active = activeView === item.id;
-          const showCount = item.id === 'investigations' && criticalCount > 0;
+          const showCount = item.id === 'investigations' && highRiskCount > 0;
 
           return (
             <button
@@ -124,7 +124,7 @@ export default function Sidebar({
                   <span className="flex-1 truncate text-left whitespace-nowrap">{item.label}</span>
                   {showCount && (
                     <span className="font-mono text-[11px] font-semibold tabular-nums text-[#DC2626]">
-                      {criticalCount}
+                      {highRiskCount}
                     </span>
                   )}
                 </>
@@ -155,7 +155,7 @@ export default function Sidebar({
                 System Status
               </div>
               <div className="font-mono text-[10px] text-[#64748B] truncate">
-                GNN Prototype · Mock Feed
+                Backend-Driven Prototype
               </div>
             </div>
           )}

@@ -1,0 +1,39 @@
+{
+  "project": "FraudShield Transaction",
+  "source": "IBM AMLSim 1K multi-seed processed dataset",
+  "context_cutoff_utc": "2017-06-07T00:00:00Z",
+  "seed_split": {
+    "train": [
+      11,
+      23,
+      37,
+      42
+    ],
+    "validation": [
+      51
+    ],
+    "test": [
+      73,
+      97
+    ]
+  },
+  "account_id_file": "account_split_ids_v5.csv",
+  "transaction_id_file": "transaction_split_ids_v5_v7.csv",
+  "xgboost_v7_prediction_ids_file": "xgboost_v7_prediction_split_ids.csv",
+  "graphsage_edge_mlp_v5_sample_file": "graphsage_edge_mlp_v5_train_sample_ids.csv",
+  "graphsage_edge_mlp_v5_sampling": {
+    "rng": "numpy.random.default_rng(2025)",
+    "rule": "Include all post-context training positives and randomly sample training negatives without replacement, capped at 100 negatives per positive; concatenate then shuffle.",
+    "training_positive_rows": 152,
+    "training_negative_pool_rows": 341556,
+    "sampled_negative_rows": 15200,
+    "total_sampled_training_rows": 15352,
+    "negative_to_positive_ratio": 100.0
+  },
+  "isolation_forest_sampling": {
+    "documented_fit_rows": 60000,
+    "documented_scope": "post-context training-seed transactions only",
+    "random_state_metadata": 42,
+    "exact_historical_sample_ids": "not preserved in available artifacts; see training log availability note"
+  }
+}

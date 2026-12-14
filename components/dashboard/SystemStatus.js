@@ -8,13 +8,11 @@ const SERVICE_ICONS = {
   'tx-processing': Database,
   'gnn-classifier': Cpu,
   'graph-intelligence': GitBranch,
-  'risk-engine': Shield,
   'ai-explanation': FileSearch,
 };
 
 function badgeVariantForState(state) {
   if (state === 'prototype') return 'cyan';
-  if (state === 'mock_prediction') return 'violet';
   if (state === 'integration_pending') return 'warning';
   return 'neutral';
 }

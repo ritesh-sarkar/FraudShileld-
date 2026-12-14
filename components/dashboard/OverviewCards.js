@@ -47,7 +47,7 @@ export default function OverviewCards({ stats, loading = false, onNavigateFilter
       icon: ShieldAlert,
       accentClass: 'text-[#DC2626]',
       deltaClass: 'text-[#DC2626]',
-      filterAction: { riskLevel: 'CRITICAL', status: 'ALL' },
+      filterAction: { riskLevel: 'HIGH', status: 'ALL' },
     },
     {
       id: 'suspicious',
@@ -59,7 +59,7 @@ export default function OverviewCards({ stats, loading = false, onNavigateFilter
       icon: AlertTriangle,
       accentClass: 'text-[#D97706]',
       deltaClass: 'text-[#15803D]',
-      filterAction: { riskLevel: 'HIGH', status: 'ALL' },
+      filterAction: { riskLevel: 'SUSPICIOUS', status: 'ALL' },
     },
     {
       id: 'prevented',

@@ -1,0 +1,8 @@
+simulation_seed,split_role,accounts,sar_member_accounts,transactions,sar_transactions,valid_edges
+73,test,1446,79,121454,65,121454
+97,test,1446,72,120859,59,120859
+11,train,1446,86,122094,77,122094
+23,train,1446,72,122972,64,122972
+37,train,1446,70,120371,61,120371
+42,train,1446,81,121575,70,121575
+51,validation,1446,70,120530,64,120530

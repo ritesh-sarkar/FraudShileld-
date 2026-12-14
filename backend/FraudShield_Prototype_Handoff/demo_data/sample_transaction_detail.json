@@ -1,0 +1,43 @@
+{
+  "transaction": {
+    "transaction_id": "seed73::53678",
+    "simulation_seed": 73,
+    "timestamp": "2017-08-24 00:00:00+00:00",
+    "sender_account_id": "seed73::34",
+    "receiver_account_id": "seed73::1260",
+    "amount": 617.83,
+    "xgboost_risk": 0.52832156,
+    "graph_edge_risk": 0.9957015,
+    "sender_account_risk": 0.18658861170753052,
+    "receiver_account_risk": 0.9762282037831245,
+    "account_risk": 0.9762282037831245,
+    "anomaly_score": 0.9982,
+    "xgb_rank_risk": 0.9981353282928467,
+    "edge_rank_risk": 0.9997647404670715,
+    "account_rank_risk": 0.9996500015258789,
+    "anomaly_rank_risk": 0.9982206225395203,
+    "fusion_risk": 0.9989341497421265,
+    "risk_band": "HIGH",
+    "prototype_decision": "HOLD",
+    "top_risk_signals": "Graph relationship score: 100%; Counterparty account risk: 100%; Anomaly score: 100%"
+  },
+  "decision": {
+    "decision": "HOLD",
+    "risk_band": "HIGH",
+    "policy_mode": "SIMULATION_ONLY"
+  },
+  "reasons": [
+    {
+      "label": "Graph relationship score: 100%",
+      "source": "prototype rank score"
+    },
+    {
+      "label": "Counterparty account risk: 100%",
+      "source": "prototype rank score"
+    },
+    {
+      "label": "Anomaly score: 100%",
+      "source": "prototype rank score"
+    }
+  ]
+}

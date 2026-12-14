@@ -1,0 +1,319 @@
+{
+  "status": "TEST_SEEDS_EVALUATED",
+  "created_utc": "2026-12-14T15:20:23.730186+00:00",
+  "test_seeds": [
+    73,
+    97
+  ],
+  "combined_test_rows": 170004,
+  "test_positive_count": 88,
+  "test_seed_role": "final held-out evaluation only",
+  "test_data_used_for_training": false,
+  "test_data_used_for_threshold_selection": false,
+  "test_data_used_for_hyperparameter_selection": false,
+  "synthetic_label_caveat": "AMLSim SAR labels are synthetic AML/typology proxy labels, not real-world fraud ground truth.",
+  "models": {
+    "xgboost_v7_reconstructed": {
+      "threshold": 0.9904086589813232,
+      "combined": {
+        "rows": 170004,
+        "positive_count": 88,
+        "threshold": 0.9904086589813232,
+        "average_precision": 0.5331280686441906,
+        "roc_auc": 0.9282301455371531,
+        "precision": 1.0,
+        "recall": 0.375,
+        "f1": 0.5454545454545454,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              169916,
+              0
+            ],
+            [
+              55,
+              33
+            ]
+          ]
+        },
+        "tp": 33,
+        "fp": 0,
+        "tn": 169916,
+        "fn": 55
+      },
+      "per_seed": {
+        "73": {
+          "rows": 85294,
+          "positive_count": 48,
+          "threshold": 0.9904086589813232,
+          "average_precision": 0.5068635338381648,
+          "roc_auc": 0.9288871814122266,
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                85246,
+                0
+              ],
+              [
+                30,
+                18
+              ]
+            ]
+          },
+          "tp": 18,
+          "fp": 0,
+          "tn": 85246,
+          "fn": 30
+        },
+        "97": {
+          "rows": 84710,
+          "positive_count": 40,
+          "threshold": 0.9904086589813232,
+          "average_precision": 0.5722709982037025,
+          "roc_auc": 0.9275370556277311,
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                84670,
+                0
+              ],
+              [
+                25,
+                15
+              ]
+            ]
+          },
+          "tp": 15,
+          "fp": 0,
+          "tn": 84670,
+          "fn": 25
+        }
+      }
+    },
+    "reconstructed_v1": {
+      "threshold": 0.9930387139320374,
+      "combined": {
+        "rows": 170004,
+        "positive_count": 88,
+        "threshold": 0.9930387139320374,
+        "average_precision": 0.46741387734834994,
+        "roc_auc": 0.9420529850043551,
+        "precision": 1.0,
+        "recall": 0.32954545454545453,
+        "f1": 0.49572649572649574,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              169916,
+              0
+            ],
+            [
+              59,
+              29
+            ]
+          ]
+        },
+        "tp": 29,
+        "fp": 0,
+        "tn": 169916,
+        "fn": 59
+      },
+      "per_seed": {
+        "73": {
+          "rows": 85294,
+          "positive_count": 48,
+          "threshold": 0.9930387139320374,
+          "average_precision": 0.4671064057146825,
+          "roc_auc": 0.9527328750518108,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                85246,
+                0
+              ],
+              [
+                32,
+                16
+              ]
+            ]
+          },
+          "tp": 16,
+          "fp": 0,
+          "tn": 85246,
+          "fn": 32
+        },
+        "97": {
+          "rows": 84710,
+          "positive_count": 40,
+          "threshold": 0.9930387139320374,
+          "average_precision": 0.4659368780799934,
+          "roc_auc": 0.9293477618991378,
+          "precision": 1.0,
+          "recall": 0.325,
+          "f1": 0.49056603773584906,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                84670,
+                0
+              ],
+              [
+                27,
+                13
+              ]
+            ]
+          },
+          "tp": 13,
+          "fp": 0,
+          "tn": 84670,
+          "fn": 27
+        }
+      }
+    },
+    "original_v6_allowlisted": {
+      "threshold": 0.9930387139320374,
+      "historical_provenance_status": "PARTIAL",
+      "combined": {
+        "rows": 170004,
+        "positive_count": 88,
+        "threshold": 0.9930387139320374,
+        "average_precision": 0.47319765672078,
+        "roc_auc": 0.9366669680633638,
+        "precision": 1.0,
+        "recall": 0.3522727272727273,
+        "f1": 0.5210084033613446,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              169916,
+              0
+            ],
+            [
+              57,
+              31
+            ]
+          ]
+        },
+        "tp": 31,
+        "fp": 0,
+        "tn": 169916,
+        "fn": 57
+      },
+      "per_seed": {
+        "73": {
+          "rows": 85294,
+          "positive_count": 48,
+          "threshold": 0.9930387139320374,
+          "average_precision": 0.45291545890180324,
+          "roc_auc": 0.9512584656953602,
+          "precision": 1.0,
+          "recall": 0.3541666666666667,
+          "f1": 0.5230769230769231,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                85246,
+                0
+              ],
+              [
+                31,
+                17
+              ]
+            ]
+          },
+          "tp": 17,
+          "fp": 0,
+          "tn": 85246,
+          "fn": 31
+        },
+        "97": {
+          "rows": 84710,
+          "positive_count": 40,
+          "threshold": 0.9930387139320374,
+          "average_precision": 0.503140494065507,
+          "roc_auc": 0.919200425180111,
+          "precision": 1.0,
+          "recall": 0.35,
+          "f1": 0.5185185185185185,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                84670,
+                0
+              ],
+              [
+                26,
+                14
+              ]
+            ]
+          },
+          "tp": 14,
+          "fp": 0,
+          "tn": 84670,
+          "fn": 26
+        }
+      }
+    }
+  },
+  "software_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.2.0"
+  }
+}

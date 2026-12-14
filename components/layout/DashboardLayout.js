@@ -38,11 +38,9 @@ import {
   getSystemStatus,
   getTransactionActivity,
   getTransactions,
-  simulateTransactionAction,
+  evaluateGuardian,
 } from '@/lib/api';
-import { MOCK_TRANSACTIONS } from '@/lib/mock-data';
-import { NAVIGATION_ITEMS } from '@/lib/constants';
-import { calculateDemoRiskScore } from '@/lib/risk-engine';
+import { NAVIGATION_ITEMS, SIMULATED_ACTIONS } from '@/lib/constants';
 import { exportTransactionsToCsv, formatCurrency, formatShortTime } from '@/lib/utils';
 
 const DEFAULT_FILTERS = {
@@ -71,10 +69,8 @@ export default function DashboardLayout({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [monitoringActive, setMonitoringActive] = useState(true);
 
-  // Core reactive transaction ledger (seeded from mock data via API boundary)
-  const [transactions, setTransactions] = useState(() =>
-    MOCK_TRANSACTIONS.map((tx) => ({ ...tx, actionHistory: [...(tx.actionHistory || [])] }))
-  );
+  // Core transaction ledger is loaded exclusively from the backend.
+  const [transactions, setTransactions] = useState([]);
 
   // Async API view slices
   const [loading, setLoading] = useState(true);
@@ -102,13 +98,10 @@ export default function DashboardLayout({
 
   // Investigation drawer & dedicated Investigations workspace state
   const [drawerTxId, setDrawerTxId] = useState(initialTransactionId);
-  const [workspaceTxId, setWorkspaceTxId] = useState(
-    initialTransactionId || MOCK_TRANSACTIONS[0]?.id || null
-  );
+  const [workspaceTxId, setWorkspaceTxId] = useState(initialTransactionId || null);
   const [investigationQueueFilter, setInvestigationQueueFilter] = useState('priority');
+  const [manualReviews, setManualReviews] = useState({});
   const [focusedAccountId, setFocusedAccountId] = useState(null);
-  const [actionBusy, setActionBusy] = useState(false);
-  const [sessionActionCount, setSessionActionCount] = useState(0);
 
   // Utility modals & toast
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -116,27 +109,60 @@ export default function DashboardLayout({
   const [systemModalOpen, setSystemModalOpen] = useState(false);
   const [toast, setToast] = useState(null);
 
-  // Demo Risk Calculator inside Settings Modal (exercises lib/risk-engine.js interactively)
-  const [demoCalc, setDemoCalc] = useState({
-    amount: 28000,
-    velocityCount: 4,
-    isNewReceiver: true,
-    hasSuspiciousNeighbor: true,
-    offHours: false,
-  });
+  const [guardianApiResult, setGuardianApiResult] = useState(null);
+  const [guardianApiError, setGuardianApiError] = useState(null);
 
   const apiConfig = useMemo(() => getApiConfig(), []);
-  const demoCalcResult = useMemo(() => calculateDemoRiskScore(demoCalc), [demoCalc]);
 
   const showToast = useCallback((message, tone = 'info') => {
     setToast({ id: Date.now(), message, tone });
   }, []);
+
+  const handleManualReview = useCallback((transactionId, actionId, notes) => {
+    const action = SIMULATED_ACTIONS.find((item) => item.id === actionId);
+    if (!action) {
+      showToast('Unsupported demo review action.', 'critical');
+      return;
+    }
+
+    const entry = {
+      id: `${transactionId}-${Date.now()}-${action.id}`,
+      action: action.label,
+      status: action.resultingStatus,
+      actor: 'Demo analyst',
+      notes: String(notes || '').trim(),
+      timestamp: new Date().toISOString(),
+    };
+
+    setManualReviews((current) => ({
+      ...current,
+      [transactionId]: {
+        status: action.resultingStatus,
+        history: [entry, ...(current[transactionId]?.history || [])],
+      },
+    }));
+    showToast(`${action.label} recorded for this browser session only.`, 'success');
+  }, [showToast]);
 
   useEffect(() => {
     if (!toast) return undefined;
     const timer = setTimeout(() => setToast(null), 4000);
     return () => clearTimeout(timer);
   }, [toast]);
+
+  useEffect(() => {
+    let cancelled = false;
+    getTransactions({ ...DEFAULT_FILTERS, pageSize: 500 })
+      .then((result) => {
+        if (!cancelled) setTransactions(result.allFiltered || []);
+      })
+      .catch((err) => {
+        if (!cancelled) setErrorMsg(err?.message || 'Unable to load backend transactions.');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Manual refresh helper for retry & refresh buttons
   const loadDashboardData = useCallback(async (txSnapshot, activeRange) => {
@@ -262,49 +288,17 @@ export default function DashboardLayout({
     handleSelectView('transactions');
   };
 
-  const handleSimulateAction = async (transactionId, actionId) => {
-    setActionBusy(true);
-    try {
-      const result = await simulateTransactionAction(transactionId, actionId);
-      setTransactions((prev) =>
-        prev.map((tx) => {
-          if (tx.id !== transactionId) return tx;
-          return {
-            ...tx,
-            status: result.resultingStatus,
-            actionHistory: [
-              {
-                id: `act-${Date.now()}`,
-                action: `${result.actionLabel} (Simulated)`,
-                actor: 'Elena Vance (Analyst)',
-                timestamp: result.timestamp,
-                simulated: true,
-              },
-              ...(tx.actionHistory || []),
-            ],
-          };
-        })
-      );
-      setSessionActionCount((c) => c + 1);
-      showToast(
-        `${result.actionLabel} applied to ${transactionId} → ${result.resultingStatus} (simulated local state)`,
-        actionId === 'hold' ? 'critical' : actionId === 'approve' ? 'success' : 'info'
-      );
-    } catch (err) {
-      showToast(err?.message || 'Simulated action failed.', 'critical');
-    } finally {
-      setActionBusy(false);
-    }
-  };
-
   const handleResetPrototypeSession = () => {
-    setTransactions(
-      MOCK_TRANSACTIONS.map((tx) => ({ ...tx, actionHistory: [...(tx.actionHistory || [])] }))
-    );
-    setFilters(DEFAULT_FILTERS);
-    setSessionActionCount(0);
-    setSettingsOpen(false);
-    showToast('Prototype ledger and local simulated actions restored to initial state.', 'info');
+    getTransactions({ ...DEFAULT_FILTERS, pageSize: 500 })
+      .then((result) => {
+        setTransactions(result.allFiltered || []);
+        setFilters(DEFAULT_FILTERS);
+        setSettingsOpen(false);
+        showToast('Backend transaction ledger refreshed.', 'info');
+      })
+      .catch((err) => {
+        showToast(err?.message || 'Unable to refresh backend transaction ledger.', 'critical');
+      });
   };
 
   const currentNav = useMemo(
@@ -312,8 +306,8 @@ export default function DashboardLayout({
     [activeView]
   );
 
-  const criticalCount = useMemo(
-    () => transactions.filter((tx) => tx.riskLevel === 'CRITICAL' && tx.status !== 'Approved').length,
+  const highRiskCount = useMemo(
+    () => transactions.filter((tx) => tx.riskLevel === 'HIGH' && tx.status !== 'Approved').length,
     [transactions]
   );
 
@@ -331,15 +325,20 @@ export default function DashboardLayout({
     return [...transactions]
       .filter((tx) => {
         if (investigationQueueFilter === 'priority') {
-          return tx.riskLevel === 'CRITICAL' || tx.riskLevel === 'HIGH';
+          return tx.riskLevel === 'HIGH' || tx.riskLevel === 'SUSPICIOUS';
         }
         if (investigationQueueFilter === 'review') {
-          return tx.status === 'Under Review' || tx.status === 'Flagged';
+          const reviewStatus = manualReviews[tx.id]?.status;
+          return (
+            (tx.status === 'Under Review' || tx.status === 'Flagged') &&
+            reviewStatus !== 'REVIEWED' &&
+            reviewStatus !== 'CLOSED'
+          );
         }
         return true;
       })
       .sort((a, b) => b.riskScore - a.riskScore);
-  }, [transactions, investigationQueueFilter]);
+  }, [transactions, investigationQueueFilter, manualReviews]);
 
   return (
     <div className="flex min-h-screen bg-[#F8FAFC] text-[#0F172A]">
@@ -350,7 +349,7 @@ export default function DashboardLayout({
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        criticalCount={criticalCount}
+        highRiskCount={highRiskCount}
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenProfile={() => setProfileOpen(true)}
         onOpenSystemStatus={() => setSystemModalOpen(true)}
@@ -527,7 +526,7 @@ export default function DashboardLayout({
                         <div className="border-b border-[#E2E8F0] px-4 py-3">
                           <div className="inline-flex w-full rounded-md border border-[#E2E8F0] bg-[#F1F5F9] p-0.5">
                             {[
-                              { id: 'priority', label: 'Critical & High' },
+                              { id: 'priority', label: 'High & Suspicious' },
                               { id: 'review', label: 'Action Needed' },
                               { id: 'all', label: 'All' },
                             ].map((tab) => (
@@ -572,7 +571,7 @@ export default function DashboardLayout({
                                           ? 'critical'
                                           : tx.riskLevel === 'HIGH'
                                             ? 'high'
-                                            : tx.riskLevel === 'MEDIUM'
+                                            : tx.riskLevel === 'MEDIUM' || tx.riskLevel === 'SUSPICIOUS'
                                               ? 'warning'
                                               : 'success'
                                       }
@@ -609,9 +608,9 @@ export default function DashboardLayout({
                       {workspaceTransaction ? (
                         <TransactionDetails
                           transaction={workspaceTransaction}
-                          onSimulateAction={handleSimulateAction}
+                          manualReview={manualReviews[workspaceTransaction.id]}
+                          onManualReview={handleManualReview}
                           onInspectInGraph={handleInspectInGraph}
-                          actionBusy={actionBusy}
                         />
                       ) : (
                         <EmptyState
@@ -666,9 +665,9 @@ export default function DashboardLayout({
         {drawerTransaction && (
           <TransactionDetails
             transaction={drawerTransaction}
-            onSimulateAction={handleSimulateAction}
+            manualReview={manualReviews[drawerTransaction.id]}
+            onManualReview={handleManualReview}
             onInspectInGraph={handleInspectInGraph}
-            actionBusy={actionBusy}
           />
         )}
       </Modal>
@@ -687,7 +686,9 @@ export default function DashboardLayout({
           <div className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2.5 text-xs">
             <div className="flex items-center justify-between">
               <span className="font-medium text-[#0F172A]">Backend API Endpoint</span>
-              <Badge variant="warning">Mock Adapter Active</Badge>
+              <Badge variant={apiConfig.liveBackendConnected ? 'success' : 'warning'}>
+                {apiConfig.liveBackendConnected ? 'Backend Adapter Active' : 'Backend Unavailable'}
+              </Badge>
             </div>
             <div className="rounded border border-[#E2E8F0] bg-white px-3 py-2 font-mono text-[11px] text-[#0369A1]">
               NEXT_PUBLIC_API_URL={apiConfig.apiUrl}
@@ -697,119 +698,54 @@ export default function DashboardLayout({
             </p>
           </div>
 
-          {/* Interactive Demo Risk Engine Sandbox */}
+          {/* Backend Guardian Calculator */}
           <div className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#0F172A]">
                 <Calculator className="h-4 w-4 text-[#0284C7]" />
-                Demo Risk Rule Sandbox
+                Backend Guardian
               </div>
-              <Badge variant="neutral">Frontend Demo Only</Badge>
+              <Badge variant="neutral">SIMULATION_ONLY</Badge>
             </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
-              <label className="space-y-1">
-                <span className="text-[11px] text-[#64748B]">Transfer Amount (USD)</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="500"
-                  value={demoCalc.amount}
-                  onChange={(e) =>
-                    setDemoCalc((prev) => ({ ...prev, amount: Number(e.target.value) || 0 }))
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-3">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={async () => {
+                  setGuardianApiError(null);
+                  setGuardianApiResult(null);
+                  try {
+                    const response = await evaluateGuardian({
+                      xgb_rank_risk: 0.65,
+                      edge_rank_risk: 0.65,
+                      account_rank_risk: 0.65,
+                      anomaly_rank_risk: 0.65,
+                    });
+                    setGuardianApiResult(response);
+                  } catch (error) {
+                    setGuardianApiError(error?.message || 'Guardian API request failed.');
                   }
-                  className="h-9 w-full rounded border border-[#CBD5E1] bg-white px-3 font-mono text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
-                />
-              </label>
-
-              <label className="space-y-1">
-                <span className="text-[11px] text-[#64748B]">2h Transfer Velocity</span>
-                <input
-                  type="number"
-                  min="1"
-                  max="25"
-                  value={demoCalc.velocityCount}
-                  onChange={(e) =>
-                    setDemoCalc((prev) => ({
-                      ...prev,
-                      velocityCount: Number(e.target.value) || 1,
-                    }))
-                  }
-                  className="h-9 w-full rounded border border-[#CBD5E1] bg-white px-3 font-mono text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
-                />
-              </label>
-            </div>
-
-            <div className="flex flex-wrap gap-4 pt-1 text-xs text-[#334155]">
-              <label className="inline-flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={demoCalc.isNewReceiver}
-                  onChange={(e) =>
-                    setDemoCalc((prev) => ({ ...prev, isNewReceiver: e.target.checked }))
-                  }
-                  className="accent-[#0284C7]"
-                />
-                New receiver
-              </label>
-              <label className="inline-flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={demoCalc.hasSuspiciousNeighbor}
-                  onChange={(e) =>
-                    setDemoCalc((prev) => ({
-                      ...prev,
-                      hasSuspiciousNeighbor: e.target.checked,
-                    }))
-                  }
-                  className="accent-[#0284C7]"
-                />
-                Suspicious graph neighbor
-              </label>
-              <label className="inline-flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={demoCalc.offHours}
-                  onChange={(e) =>
-                    setDemoCalc((prev) => ({ ...prev, offHours: e.target.checked }))
-                  }
-                  className="accent-[#0284C7]"
-                />
-                Off-hours timing
-              </label>
-            </div>
-
-            <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-3">
-              <span className="text-xs text-[#64748B]">Computed Demo Output</span>
-              <div className="flex items-center gap-2.5 font-mono">
-                <span className="text-sm font-semibold tabular-nums text-[#0F172A]">
-                  Score {demoCalcResult.riskScore} / 100
+                }}
+              >
+                Test Backend Guardian
+              </Button>
+              {guardianApiError ? (
+                <span className="text-xs text-[#DC2626]">{guardianApiError}</span>
+              ) : guardianApiResult ? (
+                <span className="font-mono text-xs font-semibold text-[#0369A1]">
+                  {guardianApiResult.guardian.decision} · {guardianApiResult.mode}
                 </span>
-                <Badge
-                  variant={
-                    demoCalcResult.riskLevel === 'CRITICAL'
-                      ? 'critical'
-                      : demoCalcResult.riskLevel === 'HIGH'
-                        ? 'high'
-                        : demoCalcResult.riskLevel === 'MEDIUM'
-                          ? 'warning'
-                          : 'success'
-                  }
-                >
-                  {demoCalcResult.riskLevel}
-                </Badge>
-              </div>
+              ) : (
+                <span className="text-xs text-[#64748B]">Backend call uses caller-supplied normalized ranks.</span>
+              )}
             </div>
           </div>
 
           {/* Reset Session */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-4">
-            <div className="text-xs text-[#64748B]">
-              {sessionActionCount} simulated analyst {sessionActionCount === 1 ? 'action' : 'actions'} applied this session.
-            </div>
             <Button variant="danger" size="sm" onClick={handleResetPrototypeSession}>
               <RotateCcw className="h-3.5 w-3.5" />
-              Reset Simulated State
+              Refresh Backend Ledger
             </Button>
           </div>
         </div>
@@ -832,9 +768,6 @@ export default function DashboardLayout({
             <div>
               <div className="text-sm font-semibold text-[#0F172A]">Elena Vance</div>
               <div className="text-xs text-[#64748B]">Lead Financial Crime Analyst · Tier-2 SOC</div>
-              <div className="mt-1 font-mono text-[11px] font-medium text-[#0284C7]">
-                Session Actions Logged: {sessionActionCount}
-              </div>
             </div>
           </div>
 
@@ -844,7 +777,7 @@ export default function DashboardLayout({
               Prototype Scope Notice
             </div>
             <p className="leading-relaxed">
-              This workspace demonstrates FraudShield’s graph intelligence, risk triage, and GNN integration contract for the CloudCamp AI Builders Congress hackathon. Actions execute in local browser memory only.
+              This workspace demonstrates FraudShield’s graph intelligence and risk triage using backend synthetic-data and model workflows. It does not authorize real financial actions.
             </p>
           </div>
 
@@ -893,7 +826,7 @@ export default function DashboardLayout({
         </div>
       </Modal>
 
-      {/* Simulated Action Toast Feedback */}
+      {/* Backend Review Action Toast Feedback */}
       {toast && (
         <div
           role="status"

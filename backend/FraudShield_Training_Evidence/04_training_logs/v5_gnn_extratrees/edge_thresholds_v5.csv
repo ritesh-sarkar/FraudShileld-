@@ -1,0 +1,4 @@
+policy,threshold
+validation_max_f1,0.933806300163269
+validation_fpr_le_1pct,0.8311558961868286
+validation_fpr_le_0_5pct,0.8524608612060547

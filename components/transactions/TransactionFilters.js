@@ -47,10 +47,9 @@ export default function TransactionFilters({
             className={`${inputBase} w-full cursor-pointer`}
           >
             <option value="ALL">All Risk Levels</option>
-            <option value="CRITICAL">Critical Risk</option>
-            <option value="HIGH">High Risk</option>
-            <option value="MEDIUM">Medium Risk</option>
-            <option value="LOW">Low Risk</option>
+            <option value="HIGH">High</option>
+            <option value="SUSPICIOUS">Suspicious</option>
+            <option value="NORMAL">Normal</option>
           </select>
         </div>
 

@@ -1,0 +1,53 @@
+{
+  "rebuild_version": "reconstructed_v6",
+  "status": "RECONSTRUCTED",
+  "created_utc": "2026-12-12T19:20:44.934141+00:00",
+  "artifact": "artifacts\\rebuilt_v1\\xgboost_transaction_reconstructed_v6.json",
+  "artifact_sha256": "13aa9dfa88d05fed4eb93c270500f7a6023256c89515d78c8ffcc545da83a297",
+  "feature_columns": "artifacts\\rebuilt_v1\\xgboost_feature_columns_reconstructed_v6.json",
+  "feature_columns_sha256": "9034e06437849579d8766f39a9e216d0f3e9ad8a0a3a36b378a246f7fbc7f931",
+  "reference_scores": "artifacts\\rebuilt_v1\\xgboost_reconstructed_v6_training_scores.npy",
+  "reference_scores_sha256": "a97993fd1b0594549c983c52aa89712dbf608c67c4a269f7604e357d053c726c",
+  "reference_population_count": 341708,
+  "training_seeds": [
+    11,
+    23,
+    37,
+    42
+  ],
+  "validation_seeds": [
+    51
+  ],
+  "test_seeds": [
+    73,
+    97
+  ],
+  "context_cutoff": "2017-06-07T00:00:00Z",
+  "source_transaction_dataset_sha256": "2919641f7826a3aabdb20368032b32489ac9f940b31ce7d68ea5fec7273e9a5e",
+  "source_accounts_dataset_sha256": "060cdae9988308030e163ba71a555187649bd9f8a8f59923de42447fde449155",
+  "model_config": {
+    "n_estimators": 450,
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "objective": "binary:logistic",
+    "eval_metric": "aucpr",
+    "scale_pos_weight": 2247.0789473684213,
+    "random_state": 42,
+    "tree_method": "hist"
+  },
+  "validation_threshold": {
+    "method": "validation_seed_max_f1",
+    "value": 0.9930387139320374,
+    "validation_seed": 51
+  },
+  "software_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.2.0"
+  },
+  "provenance_note": "Reconstructed from the recovered V6 notebook configuration. It is not the historical packaged V6 artifact."
+}

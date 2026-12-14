@@ -7,5 +7,14 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default defineConfig([{
+    ignores: [
+        "backend/.venv/**",
+        "backend/**/__pycache__/**",
+        ".next/**",
+        "node_modules/**",
+        "test-results/**",
+        "playwright-report/**",
+    ],
+}, {
     extends: [...next],
 }]);

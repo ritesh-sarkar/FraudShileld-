@@ -1,0 +1,88 @@
+{
+  "model_type": "reconstructed",
+  "model_version": "xgboost_transaction_v7",
+  "historical_v6_reproduction": false,
+  "label_type": "synthetic_amlsim_proxy",
+  "artifact": "artifacts\\rebuilt_v2\\xgboost_transaction_v7.json",
+  "artifact_sha256": "a17c530277947814d74998876e3cb51da06959b2d48c62cb2d2ac7cb64d46bad",
+  "feature_manifest": "artifacts\\rebuilt_v2\\xgboost_feature_columns_v7.json",
+  "feature_manifest_sha256": "9034e06437849579d8766f39a9e216d0f3e9ad8a0a3a36b378a246f7fbc7f931",
+  "normalization_reference": "artifacts\\rebuilt_v2\\xgboost_v7_training_scores.npy",
+  "normalization_reference_sha256": "9732c858d63bb2b3a2e47b501a7dced0e552cffcda42f50397ad159de3b0bc00",
+  "training_seeds": [
+    11,
+    23,
+    37,
+    42
+  ],
+  "validation_seed": 51,
+  "test_seeds": [
+    73,
+    97
+  ],
+  "context_cutoff": "2017-06-07T00:00:00Z",
+  "training_rows": 341708,
+  "validation_rows": 84081,
+  "train_positive": 152,
+  "scale_pos_weight": 2247.0789473684213,
+  "selected_threshold": 0.9904086589813232,
+  "selected_config": {
+    "experiment_id": "F_depth6_lr10",
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "n_estimators": 600,
+    "min_child_weight": 3,
+    "subsample": 0.9,
+    "colsample_bytree": 0.9,
+    "gamma": 0.1,
+    "reg_alpha": 0.01,
+    "reg_lambda": 2.0
+  },
+  "selection": {
+    "selection_policy": "Validation-only ranking by Average Precision, then Precision, then lower False-Positive Rate, then Recall. Threshold eligibility requires Recall >= 0.25 and FPR <= 0.01; fallback rules are applied if no threshold is eligible.",
+    "selected_experiment": "F_depth6_lr10",
+    "selected_threshold": 0.9904086589813232,
+    "validation_metrics": {
+      "experiment_id": "F_depth6_lr10",
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "n_estimators": 600,
+      "min_child_weight": 3,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "gamma": 0.1,
+      "reg_alpha": 0.01,
+      "reg_lambda": 2.0,
+      "scale_pos_weight": 2247.0789473684213,
+      "average_precision": 0.45039202201587775,
+      "roc_auc": 0.9516600569236845,
+      "threshold": 0.9904086589813232,
+      "precision": 1.0,
+      "recall": 0.35714285714285715,
+      "false_positive_rate": 0.0,
+      "f1": 0.5263157894736842,
+      "tp": 15,
+      "fp": 0,
+      "tn": 84039,
+      "fn": 27
+    },
+    "test_seeds_locked": [
+      73,
+      97
+    ],
+    "test_status": "NOT_EVALUATED_BEFORE_FINAL_SELECTION"
+  },
+  "dataset_fingerprints": {
+    "accounts": "060cdae9988308030e163ba71a555187649bd9f8a8f59923de42447fde449155",
+    "transactions": "2919641f7826a3aabdb20368032b32489ac9f940b31ce7d68ea5fec7273e9a5e",
+    "transaction_split_ids": "6833ccff16509388032940f38c1cd06be5bdea50ded9d4e6ba1e53dd4718d038"
+  },
+  "software_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.2.0"
+  },
+  "created_utc": "2026-12-14T15:19:34.628769+00:00"
+}

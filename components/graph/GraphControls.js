@@ -36,8 +36,6 @@ export default function GraphControls({
 
   const clusterButtons = [
     { id: 'all', label: 'All Accounts' },
-    { id: 'cluster-alpha', label: 'Mule Cluster Alpha' },
-    { id: 'cluster-beta', label: 'Structuring Beta' },
     { id: 'high-risk', label: 'High-Risk Only' },
   ];
 

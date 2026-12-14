@@ -1,0 +1,68 @@
+{
+  "rebuild_version": "reconstructed_v5",
+  "status": "RECONSTRUCTED",
+  "created_utc": "2026-12-12T19:23:40.340947+00:00",
+  "node_artifact": "artifacts\\rebuilt_v1\\graphsage_node_reconstructed_v5.pt",
+  "node_artifact_sha256": "e0f571d4cffcf86ca1d4774503f255d35581c2cde4382e1628ad982d81df2462",
+  "node_preprocessing": "artifacts\\rebuilt_v1\\graphsage_node_preprocessing_reconstructed_v5.joblib",
+  "node_preprocessing_sha256": "2668b53f12c9730efa280911bb749f589bdb8a4a6d684d3d56ea24ab2be81d8d",
+  "edge_artifact": "artifacts\\rebuilt_v1\\graphsage_edge_mlp_reconstructed_v5.pt",
+  "edge_artifact_sha256": "0f8459af82d54408ee3fd5235d4e4f47a783c111006b2114e6afecc7f629595c",
+  "node_reference_scores": "artifacts\\rebuilt_v1\\graphsage_node_reconstructed_v5_training_scores.npy",
+  "node_reference_scores_sha256": "2e0218df5570e6eeded10ad9a8edff24413eb64cfcdea2bcb568fb035a88eb2e",
+  "edge_reference_scores": "artifacts\\rebuilt_v1\\graphsage_edge_reconstructed_v5_training_scores.npy",
+  "edge_reference_scores_sha256": "4977dbbed9c746c86aad5440f99c475e6ed38aef584de7fff96f6fdccfa9d1e6",
+  "training_seeds": [
+    11,
+    23,
+    37,
+    42
+  ],
+  "validation_seeds": [
+    51
+  ],
+  "test_seeds": [
+    73,
+    97
+  ],
+  "context_cutoff": "2017-06-07T00:00:00+00:00",
+  "node_training_accounts": 5784,
+  "validation_accounts": 1446,
+  "edge_training_rows": 15352,
+  "edge_positive_rows": 152,
+  "edge_negative_rows": 15200,
+  "node_model_config": {
+    "hidden_dim": 64,
+    "embedding_dim": 32,
+    "dropout": 0.25,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "model_seed": 2025,
+    "epochs": 100,
+    "selected_epoch": 100
+  },
+  "edge_model_config": {
+    "input_dim": 134,
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "dropout": 0.25,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "epochs": 100,
+    "selected_epoch": 100
+  },
+  "node_validation_threshold": 0.6897627115249634,
+  "edge_validation_threshold": 0.9952520132064819,
+  "source_accounts_dataset_sha256": "060cdae9988308030e163ba71a555187649bd9f8a8f59923de42447fde449155",
+  "source_transaction_dataset_sha256": "2919641f7826a3aabdb20368032b32489ac9f940b31ce7d68ea5fec7273e9a5e",
+  "software_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "joblib": "1.6.0"
+  }
+}

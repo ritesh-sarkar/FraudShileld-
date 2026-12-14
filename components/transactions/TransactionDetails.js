@@ -2,13 +2,9 @@
 
 import { useState } from 'react';
 import {
-  CheckCircle2,
   Code2,
   GitBranch,
   History,
-  ShieldAlert,
-  ShieldCheck,
-  ShieldOff,
 } from 'lucide-react';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
@@ -17,10 +13,8 @@ import RiskAnalysis from '@/components/investigation/RiskAnalysis';
 import ModelPredictions from '@/components/investigation/ModelPredictions';
 import EvidencePanel from '@/components/investigation/EvidencePanel';
 import AIExplanation from '@/components/investigation/AIExplanation';
-import { SIMULATED_ACTIONS } from '@/lib/constants';
-import { normalizePredictionPayload } from '@/lib/risk-engine';
 import { formatCurrency, formatTimestamp } from '@/lib/utils';
-
+import { SIMULATED_ACTIONS } from '@/lib/constants';
 function statusVariant(status) {
   if (status === 'Blocked') return 'critical';
   if (status === 'Flagged') return 'high';
@@ -28,24 +22,31 @@ function statusVariant(status) {
   return 'success';
 }
 
-const ACTION_ICONS = {
-  reviewed: CheckCircle2,
-  escalate: ShieldAlert,
-  hold: ShieldOff,
-  approve: ShieldCheck,
-};
-
 export default function TransactionDetails({
   transaction,
-  onSimulateAction,
+  manualReview,
+  onManualReview,
   onInspectInGraph,
   actionBusy = false,
 }) {
   const [showSchemaPayload, setShowSchemaPayload] = useState(false);
+  const [reviewNotes, setReviewNotes] = useState('');
 
   if (!transaction) return null;
 
-  const normalized = normalizePredictionPayload(transaction);
+  const normalized = {
+    transactionId: transaction.id,
+    prediction: {
+      fraudProbability: transaction.gnnProbability ?? null,
+      riskScore: transaction.riskScore,
+      riskLevel: transaction.riskLevel,
+      prediction: transaction.status,
+    },
+    evidence: transaction.evidence || [],
+    model: { name: 'FraudShield backend demo fixture', status: 'PRECOMPUTED_DEMO' },
+    modelSuite: [],
+    timestamp: transaction.timestamp,
+  };
 
   return (
     <div className="space-y-5">
@@ -117,56 +118,73 @@ export default function TransactionDetails({
         </div>
       </Card>
 
-      {/* Analyst Simulated Actions */}
+      {/* Backend Persisted Review Actions */}
       <Card
-        title="Analyst Actions (Simulated)"
-        subtitle="Updates local prototype state only — does not execute live banking holds or settlements"
-        action={<Badge variant="warning">Simulated Controls</Badge>}
+        title="Analyst Review Actions"
+        subtitle="Add a session-local manual review annotation"
+        action={<Badge variant="warning">SIMULATION ONLY</Badge>}
       >
-        <div className="flex flex-wrap items-center gap-2.5">
-          {SIMULATED_ACTIONS.map((act) => {
-            const Icon = ACTION_ICONS[act.id] || CheckCircle2;
-            const isCurrent = transaction.status === act.resultingStatus;
-            return (
-              <Button
-                key={act.id}
-                variant={act.variant}
-                size="sm"
-                disabled={actionBusy}
-                onClick={() => onSimulateAction?.(transaction.id, act.id)}
-                className={isCurrent ? 'ring-2 ring-[#0284C7]/50' : ''}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {act.label}
-              </Button>
-            );
-          })}
-        </div>
+        <p className="text-xs leading-relaxed text-[#64748B]">
+          Review actions are stored in this browser session only. They do not update the backend fixture, change its decision, authorize a payment, or block a real transaction.
+        </p>
 
-        {transaction.actionHistory && transaction.actionHistory.length > 0 && (
+        {manualReview?.history?.length > 0 && (
           <div className="mt-4 border-t border-[#F1F5F9] pt-3">
             <div className="mb-2 flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
               <History className="h-3.5 w-3.5" />
-              Session Action Audit Log (Local Prototype)
+              Session Review History
             </div>
             <div className="space-y-1.5">
-              {transaction.actionHistory.map((entry) => (
+              {manualReview.history.map((entry) => (
                 <div
                   key={entry.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-[11px]"
+                  className="flex flex-wrap items-start justify-between gap-2 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-[11px]"
                 >
-                  <span className="text-[#0F172A]">
-                    {entry.action}{' '}
-                    <span className="text-[#64748B]">by {entry.actor}</span>
-                  </span>
-                  <span className="font-mono tabular-nums text-[#64748B]">
-                    {formatTimestamp(entry.timestamp)}
-                  </span>
+                  <div className="space-y-1">
+                    <div className="text-[#0F172A]">
+                      {entry.action} · {entry.status.replaceAll('_', ' ')}
+                      <span className="text-[#64748B]"> by {entry.actor}</span>
+                    </div>
+                    {entry.notes && <p className="text-[#475569]">{entry.notes}</p>}
+                  </div>
+                  <span className="font-mono tabular-nums text-[#64748B]">{formatTimestamp(entry.timestamp)}</span>
                 </div>
               ))}
             </div>
           </div>
         )}
+
+        <div className="mt-4 space-y-3 border-t border-[#F1F5F9] pt-3">
+          <label htmlFor="manual-review-notes" className="block text-xs font-medium text-[#475569]">
+            Review notes (optional)
+          </label>
+          <textarea
+            id="manual-review-notes"
+            value={reviewNotes}
+            onChange={(event) => setReviewNotes(event.target.value)}
+            rows={2}
+            maxLength={1000}
+            placeholder="Record the reason for your demo review action..."
+            className="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0284C7] focus:outline-none"
+          />
+          <div className="flex flex-wrap gap-2">
+            {SIMULATED_ACTIONS.map((action) => (
+              <Button
+                key={action.id}
+                variant={action.variant}
+                size="xs"
+                disabled={!onManualReview || actionBusy}
+                title={action.summary}
+                onClick={() => {
+                  onManualReview?.(transaction.id, action.id, reviewNotes);
+                  setReviewNotes('');
+                }}
+              >
+                {action.label}
+              </Button>
+            ))}
+          </div>
+        </div>
       </Card>
 
       {/* Risk Assessment */}
@@ -181,8 +199,8 @@ export default function TransactionDetails({
 
       {/* Integration-Ready Normalized Payload Inspector */}
       <Card
-        title="Normalized GNN Prediction Contract"
-        subtitle="Backend-agnostic JavaScript data structure ready for future GNN Edge Classifier API responses"
+        title="Backend Prediction Context"
+        subtitle="Data returned by the FraudShield backend; no frontend model is executed"
         action={
           <Button
             variant="secondary"
@@ -214,7 +232,7 @@ export default function TransactionDetails({
           </pre>
         ) : (
           <p className="text-xs text-[#64748B]">
-            Click <span className="font-medium text-[#0F172A]">Inspect JSON</span> to preview the normalized prediction schema emitted by <code className="font-mono text-[#0284C7]">lib/risk-engine.js</code> and consumed by this investigation workspace.
+            Click <span className="font-medium text-[#0F172A]">Inspect JSON</span> to preview the backend-derived transaction context.
           </p>
         )}
       </Card>

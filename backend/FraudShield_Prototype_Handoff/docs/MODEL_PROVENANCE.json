@@ -1,0 +1,344 @@
+{
+  "document_type": "model_provenance",
+  "project": "FraudShield Transaction",
+  "package": "FraudShield_Prototype_Handoff",
+  "package_version": "0.1.0",
+  "package_mode": "offline_demo",
+  "built_utc": "2026-11-19T06:49:27.334905+00:00",
+  "purpose": "Record the origin, intended use, data lineage, evaluation context, implementation references, and limitations of every model module shipped in this prototype handoff.",
+  "data_lineage": {
+    "dataset": "IBM AMLSim 1K multi-seed synthetic AML simulation",
+    "upstream_repository": "https://github.com/IBM/AMLSim.git",
+    "upstream_branch": "master",
+    "upstream_commit": "7338a4bcb1af9bcfea2201ad7daccfe2a4d569ca",
+    "parameter_set": "1K",
+    "total_steps": 720,
+    "context_cutoff_utc": "2017-06-07T00:00:00Z",
+    "train_seeds": [
+      11,
+      23,
+      37,
+      42
+    ],
+    "validation_seeds": [
+      51
+    ],
+    "test_seeds": [
+      73,
+      97
+    ],
+    "split_policy": "Hold out complete simulation seeds; no random account split across seed roles.",
+    "id_policy": "Account and transaction IDs are namespaced as seed{n}::{original_id}.",
+    "source_totals": {
+      "accounts": 10122,
+      "transactions": 849855,
+      "valid_edges": 849855,
+      "sar_member_accounts": 530,
+      "sar_transactions": 460
+    },
+    "label_definition": "AMLSim SAR/typology proxy labels; not verified real-world fraud or money-mule ground truth.",
+    "generalization_scope": "Held-out seeds 73 and 97 measure stochastic simulation generalization under the same AMLSim 1K configuration, not generalization to different bank populations or real banking data."
+  },
+  "models": [
+    {
+      "id": "M1",
+      "name": "XGBoost Transaction Fraud",
+      "status": "TRAINED_BASELINE",
+      "algorithm": "XGBoost gradient-boosted trees (binary classifier)",
+      "artifact": [
+        "artifacts/xgboost_transaction_v6.json",
+        "artifacts/xgboost_feature_columns_v6.json"
+      ],
+      "implementation": [
+        "backend/app/models/xgboost_transaction.py",
+        "backend/app/feature_engineering/transaction_features.py"
+      ],
+      "task": "Transaction-level AML/SAR-proxy risk ranking.",
+      "features": {
+        "count": 22,
+        "schema_file": "artifacts/xgboost_feature_columns_v6.json",
+        "groups": [
+          "amount and time",
+          "sender historical activity",
+          "receiver historical activity",
+          "sender-receiver pair history",
+          "amount relative to historical averages and initial deposits"
+        ]
+      },
+      "temporal_rule": "Transaction prior-count/sum/average features are computed from earlier events within each simulation; SAR labels are not model input features. Predictions are for transactions after the context cutoff.",
+      "artifact_metadata": {
+        "boosted_rounds": 450,
+        "num_features": 22,
+        "max_depth": 6,
+        "learning_rate": 0.3
+      },
+      "evaluation": {
+        "test_seeds": [
+          73,
+          97
+        ],
+        "test_rows": 170004,
+        "positive_rows": 88,
+        "average_precision": 0.4732,
+        "roc_auc": 0.9367
+      },
+      "notes": "This package contains the V6 prototype baseline. It is not the later Main Research XGBoost V7 artifact."
+    },
+    {
+      "id": "M2",
+      "name": "Extra Trees Account Risk",
+      "status": "TRAINED_BASELINE",
+      "algorithm": "ExtraTreesClassifier with median imputation",
+      "artifact": [
+        "artifacts/extra_trees_account_v5.joblib"
+      ],
+      "implementation": [
+        "backend/app/models/account_extra_trees.py",
+        "backend/app/feature_engineering/account_features.py"
+      ],
+      "task": "Account-level SAR-proxy risk score from historical account activity.",
+      "features": {
+        "count": 35,
+        "preprocessing": "Median SimpleImputer",
+        "groups": [
+          "incoming/outgoing transaction counts and amounts",
+          "partner diversity",
+          "active-day behaviour",
+          "counterparty concentration and reciprocal relationships",
+          "aggregate flow ratios"
+        ]
+      },
+      "artifact_metadata": {
+        "n_estimators": 400,
+        "class_weight": "balanced",
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "random_state": 42
+      },
+      "evaluation": {
+        "test_seeds": [
+          73,
+          97
+        ],
+        "test_rows": 2892,
+        "positive_rows": 151,
+        "average_precision": 0.1974,
+        "roc_auc": 0.6229
+      },
+      "notes": "Risk scores are relative model scores, not calibrated probabilities."
+    },
+    {
+      "id": "M3",
+      "name": "GraphSAGE Node Classifier",
+      "status": "TRAINED_BASELINE",
+      "algorithm": "Two-layer mean-neighbour GraphSAGE with node classification head",
+      "artifact": [
+        "artifacts/graphsage_node_v5.pt",
+        "artifacts/graphsage_node_preprocessing_v5.joblib"
+      ],
+      "implementation": [
+        "backend/app/models/mean_graphsage.py",
+        "backend/app/models/graphsage_node.py",
+        "backend/app/feature_engineering/account_features.py"
+      ],
+      "task": "Graph-based account risk score and 32-dimensional account embedding.",
+      "features": {
+        "account_feature_count": 35,
+        "hidden_dim": 64,
+        "embedding_dim": 32,
+        "preprocessing": "Median imputation followed by StandardScaler",
+        "graph_context": "Historical account graph edges at or before 2017-06-07 UTC."
+      },
+      "artifact_metadata": {
+        "selected_model_seed": 2025,
+        "best_epoch": 74,
+        "input_dim": 35,
+        "hidden_dim": 64,
+        "embedding_dim": 32,
+        "context_cutoff_utc": "2017-06-07T00:00:00+00:00"
+      },
+      "evaluation": {
+        "test_seeds": [
+          73,
+          97
+        ],
+        "test_rows": 2892,
+        "positive_rows": 151,
+        "average_precision": 0.1888,
+        "roc_auc": 0.638
+      },
+      "notes": "Account-node risk is a synthetic SAR proxy prediction; not a verified money-mule label."
+    },
+    {
+      "id": "M4",
+      "name": "GraphSAGE Embedding + Edge MLP",
+      "status": "TRAINED_BASELINE",
+      "algorithm": "GraphSAGE account embeddings feeding a multilayer perceptron edge classifier",
+      "artifact": [
+        "artifacts/graphsage_node_v5.pt",
+        "artifacts/graphsage_node_preprocessing_v5.joblib",
+        "artifacts/graphsage_edge_mlp_v5.pt"
+      ],
+      "implementation": [
+        "backend/app/models/graphsage_edge.py",
+        "backend/app/models/edge_mlp.py",
+        "backend/app/models/mean_graphsage.py"
+      ],
+      "task": "Transaction relationship / graph-edge risk score using source and destination account embeddings.",
+      "features": {
+        "input_dim": 134,
+        "embedding_dim": 32,
+        "composition": "source embedding, destination embedding, absolute embedding difference, elementwise product, log amount, cyclical hour and weekday features, normalized elapsed-time feature."
+      },
+      "artifact_metadata": {
+        "selected_epoch": 12,
+        "negative_to_positive_training_ratio": 100.0,
+        "context_cutoff_utc": "2017-06-07T00:00:00+00:00",
+        "edge_mlp_layers": "134 -> 128 -> 64 -> 1; ReLU and dropout 0.25"
+      },
+      "evaluation": {
+        "test_seeds": [
+          73,
+          97
+        ],
+        "test_rows": 170004,
+        "positive_rows": 88,
+        "average_precision": 0.0123,
+        "roc_auc": 0.782
+      },
+      "notes": "Average precision is low under severe class imbalance; use as a relative graph signal and not as a standalone hold decision."
+    },
+    {
+      "id": "M5",
+      "name": "Isolation Forest Transaction Anomaly",
+      "status": "TRAINED_BASELINE",
+      "algorithm": "IsolationForest (unsupervised)",
+      "artifact": [
+        "artifacts/isolation_forest_transaction_v1.joblib"
+      ],
+      "implementation": [
+        "backend/app/models/isolation_forest.py",
+        "backend/app/feature_engineering/anomaly_features.py",
+        "backend/app/feature_engineering/transaction_features.py"
+      ],
+      "task": "Unusual transaction-behaviour score, not supervised fraud classification.",
+      "features": {
+        "count": 13,
+        "groups": [
+          "log amount",
+          "prior sender/receiver/pair counts",
+          "amount relative to sender/receiver/pair historical averages",
+          "amount relative to initial deposits",
+          "cyclical hour and weekday"
+        ]
+      },
+      "artifact_metadata": {
+        "n_estimators": 160,
+        "contamination": 0.01,
+        "random_state": 42,
+        "fit_rows": 60000,
+        "fit_scope": "Random sample of post-context training-seed transactions only."
+      },
+      "evaluation": {
+        "supervised_fraud_metrics": null,
+        "reason": "Unsupervised anomaly ranking; no fraud accuracy claim is made."
+      },
+      "notes": "Anomaly score means unusualness relative to the training reference distribution; it is not fraud probability."
+    },
+    {
+      "id": "M6",
+      "name": "Risk Fusion",
+      "status": "PROTOTYPE_RULE_BASED",
+      "algorithm": "Fixed weighted sum of percentile/rank-normalized model signals; not a learned ensemble meta-model.",
+      "artifact": [],
+      "implementation": [
+        "backend/app/services/risk_fusion.py"
+      ],
+      "inputs_weights": {
+        "xgb_rank_risk": 0.35,
+        "edge_rank_risk": 0.25,
+        "account_rank_risk": 0.25,
+        "anomaly_rank_risk": 0.15
+      },
+      "output": "Relative fused risk score on a 0..1 scale.",
+      "limitations": [
+        "Not trained",
+        "Not calibrated probability",
+        "Percentile normalization depends on the held-out demo prediction set"
+      ]
+    },
+    {
+      "id": "M7",
+      "name": "Transaction Guardian",
+      "status": "PROTOTYPE_POLICY",
+      "algorithm": "Deterministic threshold policy; not an ML model.",
+      "artifact": [],
+      "implementation": [
+        "backend/app/services/transaction_guardian.py"
+      ],
+      "thresholds": {
+        "ALLOW": "fusion risk < 0.65",
+        "VERIFY": "0.65 <= fusion risk < 0.85",
+        "HOLD": "fusion risk >= 0.85"
+      },
+      "limitations": [
+        "Demonstration-only policy",
+        "Not bank-approved authorization logic",
+        "Must not block live banking transactions"
+      ]
+    }
+  ],
+  "software_and_reproducibility": {
+    "requirements_file": "requirements.txt",
+    "dependency_policy": "Requirements specify minimum versions only; there is no fully pinned lockfile in this handoff.",
+    "package_checks": {
+      "backend_api_tested": true,
+      "artifact_load_tested": true,
+      "python_syntax_checked": true
+    },
+    "training_reproducibility": "Supplemental evidence is included under reproducibility/FraudShield_Training_Evidence/: available training notebooks (AMLSim builder, V5 GraphSAGE/ExtraTrees, V6 prototype XGBoost, V7 main-research XGBoost), processed source CSVs, split and sampling ID tables, and saved training/evaluation logs. Historical gaps remain: the original Isolation Forest V1 training notebook and exact 60,000 fit sample IDs were not preserved; GraphSAGE Node V5 full epoch loss history and XGBoost V6 training history were not preserved. See the evidence pack TRAINING_LOG_AVAILABILITY.md for exact availability.",
+    "package_scope": "Offline demonstration using precomputed held-out synthetic test-seed predictions; no live bank feed or live transaction scoring integration."
+  },
+  "artifact_integrity": {
+    "xgboost_transaction_v6.json": {
+      "path": "artifacts/xgboost_transaction_v6.json",
+      "size_bytes": 793145,
+      "sha256": "6564ea213815de2dd9572b3681c905491a7c13cadf2b7bc6eb3af589fbd95c59"
+    },
+    "xgboost_feature_columns_v6.json": {
+      "path": "artifacts/xgboost_feature_columns_v6.json",
+      "size_bytes": 566,
+      "sha256": "2ac0c17df318e9cd950b8bdeb673a8f276e1b230198c28482c2b4069ce676d10"
+    },
+    "extra_trees_account_v5.joblib": {
+      "path": "artifacts/extra_trees_account_v5.joblib",
+      "size_bytes": 45758491,
+      "sha256": "ab5b9d5ae34463e798cb7122005f1c1d350a5ae5fb30f5a2ed44c9e085e08dbc"
+    },
+    "graphsage_node_v5.pt": {
+      "path": "artifacts/graphsage_node_v5.pt",
+      "size_bytes": 39577,
+      "sha256": "025d8cfc529b20b4f2738ba36e4547eef7fed21fcea17ff4d37e1cb329130b0f"
+    },
+    "graphsage_node_preprocessing_v5.joblib": {
+      "path": "artifacts/graphsage_node_preprocessing_v5.joblib",
+      "size_bytes": 2586,
+      "sha256": "c7181fc4300ddb5524e46b309151ffd95a6e3268a9c0047fbd309980398f114e"
+    },
+    "graphsage_edge_mlp_v5.pt": {
+      "path": "artifacts/graphsage_edge_mlp_v5.pt",
+      "size_bytes": 106101,
+      "sha256": "40e69dbee9d8c428a15b94613dd2a582ca29b3cf3b1aa5d04287fbb8b995e14e"
+    },
+    "isolation_forest_transaction_v1.joblib": {
+      "path": "artifacts/isolation_forest_transaction_v1.joblib",
+      "size_bytes": 733197,
+      "sha256": "b8d7629663fe3d154c09dbf79b7f81477256d61768f97af4c2f435c6024c82b4"
+    },
+    "model_registry.json": {
+      "path": "artifacts/model_registry.json",
+      "size_bytes": 2497,
+      "sha256": "78172ba671756b59dc61954c29348ec7b8a18a29a659cdc123f4fbda5a8dc6b8"
+    }
+  }
+}

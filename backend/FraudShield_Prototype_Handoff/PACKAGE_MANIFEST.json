@@ -1,0 +1,25 @@
+{
+  "built_utc": "2026-11-19T06:49:27.334905+00:00",
+  "file_count": 77,
+  "test_transactions": 170004,
+  "test_accounts": 2892,
+  "isolation_forest_fit_rows": 60000,
+  "artifacts": {
+    "xgboost_feature_columns_v6.json": 566,
+    "model_registry.json": 2497,
+    "extra_trees_account_v5.joblib": 45758491,
+    "isolation_forest_transaction_v1.joblib": 733197,
+    "xgboost_transaction_v6.json": 793145,
+    "graphsage_edge_mlp_v5.pt": 106101,
+    "graphsage_node_preprocessing_v5.joblib": 2586,
+    "graphsage_node_v5.pt": 39577
+  },
+  "notes": "Prototype-only baseline handoff; research source folder left untouched. Model provenance and artifact SHA-256 records added; model artifacts unchanged.",
+  "backend_api_tested": true,
+  "artifact_load_tested": true,
+  "python_syntax_checked": true,
+  "documentation": [
+    "docs/MODEL_PROVENANCE.md",
+    "docs/MODEL_PROVENANCE.json"
+  ]
+}

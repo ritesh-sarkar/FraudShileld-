@@ -1,7 +1,43 @@
+
+# Python virtual environments
+.venv/
+venv/
+backend/.venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# Node.js
 node_modules/
 .next/
+out/
+
+# Environment secrets
+.env
+.env.*
+.env.example
+
+# Test and coverage outputs
+test-results/
+playwright-report/
 coverage/
+
+# Runtime databases
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Operating system
 .DS_Store
-*.log
-.env*
-!.env.example
+Thumbs.db
+
+# Duplicate files in the local standalone handoff package
+backend/FraudShield_Prototype_Handoff/artifacts/
+backend/FraudShield_Prototype_Handoff/demo_data/demo_transactions_all_test.csv
+backend/FraudShield_Prototype_Handoff/reproducibility/FraudShield_Training_Evidence/
+backend/FraudShield_Prototype_Handoff/demo_data/isolation_forest_test_scores.csv

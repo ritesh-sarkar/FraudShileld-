@@ -1,0 +1,84 @@
+{
+  "rebuild_version": "reconstructed_v5",
+  "status": "RECONSTRUCTED",
+  "created_utc": "2026-12-12T19:21:30.887152+00:00",
+  "artifact": "artifacts\\rebuilt_v1\\extra_trees_account_reconstructed_v5.joblib",
+  "artifact_sha256": "38e1bc850f5ac7afe3b106726fcb9134332ccac15179460809876c04ce1ea34c",
+  "reference_scores": "artifacts\\rebuilt_v1\\extra_trees_reconstructed_v5_training_scores.npy",
+  "reference_scores_sha256": "c71522d5fc3682b6264a0fb3c8398e3e73393459362f7b0000ac3432f72ac36f",
+  "reference_population_count": 5784,
+  "feature_columns": [
+    "log_initial_deposit",
+    "out_tx_count",
+    "out_amount_sum",
+    "out_amount_mean",
+    "out_amount_median",
+    "out_amount_std",
+    "out_amount_max",
+    "out_amount_min",
+    "out_unique_partners",
+    "out_partner_amount_hhi",
+    "in_tx_count",
+    "in_amount_sum",
+    "in_amount_mean",
+    "in_amount_median",
+    "in_amount_std",
+    "in_amount_max",
+    "in_amount_min",
+    "in_unique_partners",
+    "in_partner_amount_hhi",
+    "active_days",
+    "daily_tx_mean",
+    "daily_tx_std",
+    "daily_tx_max",
+    "active_day_gap_mean",
+    "active_day_gap_median",
+    "active_day_gap_std",
+    "unique_partners_total",
+    "mutual_counterparties",
+    "total_tx_count",
+    "total_amount",
+    "net_out_amount",
+    "net_out_amount_ratio",
+    "in_out_count_ratio",
+    "in_out_amount_ratio",
+    "mutual_partner_ratio"
+  ],
+  "feature_column_count": 35,
+  "training_seeds": [
+    11,
+    23,
+    37,
+    42
+  ],
+  "validation_seeds": [
+    51
+  ],
+  "test_seeds": [
+    73,
+    97
+  ],
+  "context_cutoff": "2017-06-07T00:00:00Z",
+  "source_accounts_dataset_sha256": "060cdae9988308030e163ba71a555187649bd9f8a8f59923de42447fde449155",
+  "source_transaction_dataset_sha256": "2919641f7826a3aabdb20368032b32489ac9f940b31ce7d68ea5fec7273e9a5e",
+  "model_config": {
+    "n_estimators": 400,
+    "max_features": "sqrt",
+    "min_samples_leaf": 2,
+    "class_weight": "balanced",
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "validation_threshold": {
+    "method": "validation_seed_max_f1",
+    "value": 0.3061068632910344,
+    "validation_seed": 51
+  },
+  "software_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  }
+}

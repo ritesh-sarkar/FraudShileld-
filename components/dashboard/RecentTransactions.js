@@ -10,7 +10,7 @@ import { formatCurrency, formatShortTime } from '@/lib/utils';
 function riskBadgeVariant(level) {
   if (level === 'CRITICAL') return 'critical';
   if (level === 'HIGH') return 'high';
-  if (level === 'MEDIUM') return 'warning';
+  if (level === 'MEDIUM' || level === 'SUSPICIOUS') return 'warning';
   return 'success';
 }
 

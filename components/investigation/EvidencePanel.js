@@ -16,7 +16,7 @@ export default function EvidencePanel({ evidence = [] }) {
     <Card
       title="Explainable Evidence Signals"
       subtitle="Feature & topology indicators surfaced for analyst review"
-      action={<Badge variant="neutral">Mock Evidence — Prototype</Badge>}
+      action={<Badge variant="neutral">Backend Evidence</Badge>}
       noPadding
     >
       {evidence.length === 0 ? (

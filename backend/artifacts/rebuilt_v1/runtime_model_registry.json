@@ -1,0 +1,53 @@
+{
+  "registry_version": "rebuilt_v1",
+  "status": "RECONSTRUCTED",
+  "active_runtime": "rebuilt_v1",
+  "normalizer_artifact": "training_outputs/normalization/normalizers.json",
+  "models": {
+    "xgboost_transaction": {
+      "version": "reconstructed_v7",
+      "artifact": "artifacts/rebuilt_v2/xgboost_transaction_v7.json",
+      "feature_artifact": "artifacts/rebuilt_v2/xgboost_feature_columns_v7.json",
+      "normalizer_model_version": "reconstructed_v7",
+      "fallback_artifact": "artifacts/rebuilt_v1/xgboost_transaction_reconstructed_v6.json",
+      "fallback_version": "reconstructed_v6",
+      "provenance": "RECONSTRUCTED"
+    },
+    "extra_trees_account": {
+      "version": "reconstructed_v5",
+      "artifact": "artifacts/rebuilt_v1/extra_trees_account_reconstructed_v5.joblib",
+      "normalizer_model_version": "reconstructed_v5",
+      "provenance": "RECONSTRUCTED"
+    },
+    "graphsage_node": {
+      "version": "reconstructed_v5",
+      "artifact": "artifacts/rebuilt_v1/graphsage_node_reconstructed_v5.pt",
+      "preprocessing_artifact": "artifacts/rebuilt_v1/graphsage_node_preprocessing_reconstructed_v5.joblib",
+      "normalizer_model_version": "reconstructed_v5",
+      "provenance": "RECONSTRUCTED"
+    },
+    "graphsage_edge": {
+      "version": "reconstructed_v5",
+      "artifact": "artifacts/rebuilt_v1/graphsage_edge_mlp_reconstructed_v5.pt",
+      "normalizer_model_version": "reconstructed_v5",
+      "provenance": "RECONSTRUCTED"
+    },
+    "isolation_forest": {
+      "version": "rebuilt_v1",
+      "artifact": "artifacts/rebuilt_v1/isolation_forest_rebuilt_v1.joblib",
+      "normalizer_model_version": "rebuilt_v1",
+      "provenance": "RECONSTRUCTED",
+      "historical_v1_reference_status": "UNVERIFIED"
+    }
+  },
+  "active_xgboost": {
+    "version": "reconstructed_v7",
+    "artifact": "artifacts\\rebuilt_v2\\xgboost_transaction_v7.json",
+    "feature_manifest": "artifacts\\rebuilt_v2\\xgboost_feature_columns_v7.json",
+    "normalizer_model_version": "reconstructed_v7",
+    "fallback": "reconstructed_v6",
+    "status": "PASS",
+    "historical_v6_reproduction": false,
+    "provenance": "RECONSTRUCTED"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "project": "FraudShield Transaction",
+  "package": "Prototype Handoff",
+  "version": "0.1.0",
+  "mode": "offline_demo",
+  "data": "IBM AMLSim 1K multi-seed synthetic SAR proxy data; held-out test seeds 73 and 97",
+  "modules": [
+    {
+      "id": "xgboost_transaction",
+      "name": "XGBoost Transaction Fraud",
+      "status": "TRAINED_BASELINE",
+      "purpose": "Transaction behavioral risk score",
+      "metric": "AP 47.32% / ROC-AUC 93.67%"
+    },
+    {
+      "id": "extra_trees_account",
+      "name": "Extra Trees Account Risk",
+      "status": "TRAINED_BASELINE",
+      "purpose": "Account-level SAR proxy risk",
+      "metric": "AP 19.74% / ROC-AUC 62.29%"
+    },
+    {
+      "id": "graphsage_node",
+      "name": "GraphSAGE Node Classifier",
+      "status": "TRAINED_BASELINE",
+      "purpose": "Graph-based account risk and node embeddings",
+      "metric": "AP 18.88% / ROC-AUC 63.80%"
+    },
+    {
+      "id": "graphsage_edge",
+      "name": "GraphSAGE + Edge MLP",
+      "status": "TRAINED_BASELINE",
+      "purpose": "Graph relationship / transaction risk",
+      "metric": "AP 1.23% / ROC-AUC 78.20%"
+    },
+    {
+      "id": "isolation_forest",
+      "name": "Isolation Forest",
+      "status": "TRAINED_BASELINE",
+      "purpose": "Unsupervised anomalous-behavior score",
+      "metric": "Unsupervised; no fraud accuracy claim"
+    },
+    {
+      "id": "risk_fusion",
+      "name": "Risk Fusion (weighted baseline)",
+      "status": "PROTOTYPE_RULE_BASED",
+      "purpose": "Combines normalized model ranks; not calibrated probability",
+      "metric": "Weights: XGB 35%, Edge 25%, Account 25%, Anomaly 15%"
+    },
+    {
+      "id": "transaction_guardian",
+      "name": "Transaction Guardian",
+      "status": "PROTOTYPE_POLICY",
+      "purpose": "Maps fused risk to ALLOW / VERIFY / HOLD",
+      "metric": "Demo bands: <65% ALLOW, 65-85% VERIFY, >=85% HOLD"
+    }
+  ],
+  "fusion_weights": {
+    "xgboost_risk": 0.35,
+    "graph_edge_risk": 0.25,
+    "account_risk": 0.25,
+    "anomaly_score": 0.15
+  },
+  "guardian_thresholds": {
+    "ALLOW": "fusion_risk < 0.65",
+    "VERIFY": "0.65 <= fusion_risk < 0.85",
+    "HOLD": "fusion_risk >= 0.85"
+  },
+  "limitations": [
+    "Fusion score is rank-normalized weighted score, not calibrated probability.",
+    "Decision bands are demo-only.",
+    "Synthetic AMLSim SAR proxy labels are not verified real-world fraud labels.",
+    "Precomputed demo API uses held-out test predictions; it does not score live bank traffic."
+  ]
+}
