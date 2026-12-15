@@ -76,7 +76,7 @@ export default function DashboardLayout({
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState(null);
   const [stats, setStats] = useState(null);
-  const [chartRange, setChartRange] = useState('24h');
+  const [chartRange, setChartRange] = useState('30d');
   const [chartSeries, setChartSeries] = useState([]);
   const [chartLoading, setChartLoading] = useState(false);
   const [riskDist, setRiskDist] = useState(null);

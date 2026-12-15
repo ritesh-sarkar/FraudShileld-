@@ -57,7 +57,7 @@ export default function TransactionChart({
   return (
     <Card
       title="Transaction Activity"
-      subtitle="Simulated total transaction throughput against detected fraudulent events"
+      subtitle="Daily totals across the selected held-out synthetic fixture window"
       action={
         <div
           className="inline-flex items-center rounded-md border border-[#E2E8F0] bg-[#F1F5F9] p-0.5"
@@ -101,7 +101,7 @@ export default function TransactionChart({
             </span>
           </div>
         </div>
-        <span className="text-[11px] text-[#64748B]">Prototype time-series data</span>
+        <span className="text-[11px] text-[#64748B]">AMLSim fixture timeline · not live activity</span>
       </div>
 
       {loading ? (
@@ -119,6 +119,14 @@ export default function TransactionChart({
               <CartesianGrid stroke="#E2E8F0" strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="label"
+                interval="preserveStartEnd"
+                minTickGap={24}
+                tickFormatter={(value) => {
+                  const date = new Date(value.replace(' ', 'T') + ':00Z');
+                  return Number.isNaN(date.getTime())
+                    ? value
+                    : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+                }}
                 tick={{ fill: '#64748B', fontSize: 11, fontFamily: 'var(--font-jetbrains-mono)' }}
                 axisLine={{ stroke: '#CBD5E1' }}
                 tickLine={false}
@@ -145,6 +153,7 @@ export default function TransactionChart({
                 stroke="#0284C7"
                 strokeWidth={2}
                 fill="url(#fsTotalGrad)"
+                dot={{ r: 2, fill: '#0284C7', stroke: '#FFFFFF', strokeWidth: 1 }}
                 activeDot={{ r: 4, fill: '#0284C7', stroke: '#FFFFFF', strokeWidth: 2 }}
               />
               <Line

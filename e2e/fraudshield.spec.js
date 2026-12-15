@@ -8,6 +8,11 @@ test('dashboard and backend data load', async ({ page }) => {
   await expect(page.getByText(/seed(?:73|97)::\d+/).first()).toBeVisible();
   await expect(page.getByText('Amount on Simulated HOLD')).toBeVisible();
   await expect(page.getByText(/\$\d{1,3}(?:,\d{3})+/).first()).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Chart time range' }).getByRole('button', { name: '30 Days' })).toHaveClass(/bg-white/);
+  const activityCurve = page.locator('.recharts-area-area').first();
+  await expect(activityCurve).toBeVisible();
+  const curvePath = await activityCurve.getAttribute('d');
+  expect((curvePath?.match(/C/g) || []).length).toBeGreaterThan(20);
 });
 
 test('transactions table loads backend records', async ({ page }) => {
