@@ -63,7 +63,7 @@ export default function OverviewCards({ stats, loading = false, onNavigateFilter
     },
     {
       id: 'prevented',
-      label: 'Amount Prevented',
+      label: 'Amount on Simulated HOLD',
       value: formatCurrency(stats.amountPrevented.value, { maximumFractionDigits: 0 }),
       change: stats.amountPrevented.change,
       trend: stats.amountPrevented.trend,

@@ -124,6 +124,7 @@ export default function DashboardLayout({
       showToast('Unsupported demo review action.', 'critical');
       return;
     }
+    const transaction = transactions.find((item) => item.id === transactionId);
 
     const entry = {
       id: `${transactionId}-${Date.now()}-${action.id}`,
@@ -138,11 +139,13 @@ export default function DashboardLayout({
       ...current,
       [transactionId]: {
         status: action.resultingStatus,
+        label: action.label,
+        originalStatus: transaction?.status,
         history: [entry, ...(current[transactionId]?.history || [])],
       },
     }));
     showToast(`${action.label} recorded for this browser session only.`, 'success');
-  }, [showToast]);
+  }, [showToast, transactions]);
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -306,19 +309,19 @@ export default function DashboardLayout({
     [activeView]
   );
 
-  const highRiskCount = useMemo(
-    () => transactions.filter((tx) => tx.riskLevel === 'HIGH' && tx.status !== 'Approved').length,
-    [transactions]
+  const investigationCount = useMemo(() => {
+    const holdCount = Number(stats?.fraudDetected?.value || 0);
+    const verifyCount = Number(stats?.suspiciousTransactions?.value || 0);
+    const actionedCaseCount = Object.values(manualReviews).filter((review) =>
+      ['Under Review', 'Blocked', 'Flagged'].includes(review.originalStatus)
+    ).length;
+    return Math.max(holdCount + verifyCount - actionedCaseCount, 0);
+  }, [stats, manualReviews]
   );
 
   const drawerTransaction = useMemo(
     () => transactions.find((tx) => tx.id === drawerTxId) || null,
     [transactions, drawerTxId]
-  );
-
-  const workspaceTransaction = useMemo(
-    () => transactions.find((tx) => tx.id === workspaceTxId) || transactions[0] || null,
-    [transactions, workspaceTxId]
   );
 
   const investigationQueue = useMemo(() => {
@@ -330,15 +333,57 @@ export default function DashboardLayout({
         if (investigationQueueFilter === 'review') {
           const reviewStatus = manualReviews[tx.id]?.status;
           return (
-            (tx.status === 'Under Review' || tx.status === 'Flagged') &&
-            reviewStatus !== 'REVIEWED' &&
-            reviewStatus !== 'CLOSED'
+            (tx.status === 'Under Review' || tx.status === 'Blocked' || tx.status === 'Flagged') &&
+            !reviewStatus
           );
+        }
+        if (investigationQueueFilter === 'escalated') {
+          return ['ESCALATED', 'HOLD_REQUESTED'].includes(manualReviews[tx.id]?.status);
+        }
+        if (investigationQueueFilter === 'completed') {
+          return ['REVIEWED', 'CLOSED'].includes(manualReviews[tx.id]?.status);
         }
         return true;
       })
       .sort((a, b) => b.riskScore - a.riskScore);
   }, [transactions, investigationQueueFilter, manualReviews]);
+
+  const workspaceTransaction = useMemo(
+    () =>
+      transactions.find((tx) => tx.id === workspaceTxId) ||
+      investigationQueue[0] ||
+      transactions[0] ||
+      null,
+    [transactions, workspaceTxId, investigationQueue]
+  );
+
+  const actionNeededCount = useMemo(
+    () =>
+      transactions.filter(
+        (tx) =>
+          ['Under Review', 'Blocked', 'Flagged'].includes(tx.status) &&
+          !manualReviews[tx.id]?.status
+      ).length,
+    [transactions, manualReviews]
+  );
+  const escalatedCount = useMemo(
+    () =>
+      Object.values(manualReviews).filter((review) =>
+        ['ESCALATED', 'HOLD_REQUESTED'].includes(review.status)
+      ).length,
+    [manualReviews]
+  );
+  const completedReviewCount = useMemo(
+    () =>
+      Object.values(manualReviews).filter((review) =>
+        ['REVIEWED', 'CLOSED'].includes(review.status)
+      ).length,
+    [manualReviews]
+  );
+  const priorityCount = useMemo(
+    () => transactions.filter((tx) => tx.riskLevel === 'HIGH' || tx.riskLevel === 'SUSPICIOUS').length,
+    [transactions]
+  );
 
   return (
     <div className="flex min-h-screen bg-[#F8FAFC] text-[#0F172A]">
@@ -349,7 +394,7 @@ export default function DashboardLayout({
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        highRiskCount={highRiskCount}
+        investigationCount={investigationCount}
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenProfile={() => setProfileOpen(true)}
         onOpenSystemStatus={() => setSystemModalOpen(true)}
@@ -518,23 +563,26 @@ export default function DashboardLayout({
                         subtitle="Select a flagged or reviewed transaction to inspect"
                         noPadding
                         action={
-                          <span className="font-mono text-xs tabular-nums text-[#64748B]">
-                            {investigationQueue.length} cases
-                          </span>
+                          <div className="text-right font-mono text-[11px] tabular-nums text-[#64748B]">
+                            <div>{investigationQueue.length} cases in view</div>
+                            <div>{actionNeededCount} pending review · {escalatedCount} escalated</div>
+                          </div>
                         }
                       >
                         <div className="border-b border-[#E2E8F0] px-4 py-3">
-                          <div className="inline-flex w-full rounded-md border border-[#E2E8F0] bg-[#F1F5F9] p-0.5">
+                          <div className="grid w-full grid-cols-2 gap-1 rounded-md border border-[#E2E8F0] bg-[#F1F5F9] p-1">
                             {[
-                              { id: 'priority', label: 'High & Suspicious' },
-                              { id: 'review', label: 'Action Needed' },
-                              { id: 'all', label: 'All' },
+                              { id: 'priority', label: `High & Suspicious (${priorityCount})` },
+                              { id: 'review', label: `Action Needed (${actionNeededCount})` },
+                              { id: 'escalated', label: `Escalated (${escalatedCount})` },
+                              { id: 'completed', label: `Reviewed (${completedReviewCount})` },
+                              { id: 'all', label: `All (${transactions.length})` },
                             ].map((tab) => (
                               <button
                                 key={tab.id}
                                 type="button"
                                 onClick={() => setInvestigationQueueFilter(tab.id)}
-                                className={`flex-1 rounded px-2 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
+                                className={`rounded px-2 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
                                   investigationQueueFilter === tab.id
                                     ? 'bg-white text-[#0284C7] shadow-xs'
                                     : 'text-[#475569] hover:text-[#0F172A]'
@@ -591,7 +639,7 @@ export default function DashboardLayout({
                                 </div>
 
                                 <div className="flex items-center justify-between text-[11px] text-[#64748B]">
-                                  <span>{tx.status}</span>
+                                  <span>{manualReviews[tx.id]?.label || tx.status}</span>
                                   <span className="font-mono tabular-nums">
                                     {formatShortTime(tx.timestamp)}
                                   </span>

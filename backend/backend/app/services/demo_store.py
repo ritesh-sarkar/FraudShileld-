@@ -19,6 +19,14 @@ class DemoStore:
         if self.fixture_validation.status != 'PASS':
             details = '; '.join(self.fixture_validation.errors[:3])
             raise ValueError(f'demo fixture validation failed: {details}')
+        hold_amounts = pd.to_numeric(
+            self.transactions.loc[
+                self.transactions['prototype_decision'].astype(str).str.upper() == 'HOLD',
+                'amount',
+            ],
+            errors='coerce',
+        )
+        self.amount_on_simulated_hold = float(hold_amounts.sum())
 
     @staticmethod
     def _json_safe(value: Any) -> Any:

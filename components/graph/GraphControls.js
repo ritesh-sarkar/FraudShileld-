@@ -36,7 +36,9 @@ export default function GraphControls({
 
   const clusterButtons = [
     { id: 'all', label: 'All Accounts' },
-    { id: 'high-risk', label: 'High-Risk Only' },
+    { id: 'normal', label: 'Normal', riskTier: 'normal' },
+    { id: 'suspicious', label: 'Suspicious', riskTier: 'suspicious' },
+    { id: 'high-risk', label: 'High-Risk Only', riskTier: 'high-risk' },
   ];
 
   return (
@@ -94,10 +96,13 @@ export default function GraphControls({
         <div
           className="inline-flex flex-wrap items-center rounded-md border border-[#E2E8F0] bg-[#F1F5F9] p-0.5"
           role="group"
-          aria-label="Filter network graph nodes"
+          aria-label="Filter network graph accounts by risk"
         >
           {clusterButtons.map((btn) => {
             const active = clusterFilter === btn.id;
+            const count = btn.riskTier
+              ? accounts.filter((account) => account.riskTier === btn.riskTier).length
+              : null;
             return (
               <button
                 key={btn.id}
@@ -109,7 +114,7 @@ export default function GraphControls({
                     : 'text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >
-                {btn.label}
+                {btn.label}{count === null ? '' : ` (${count})`}
               </button>
             );
           })}

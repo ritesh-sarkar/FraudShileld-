@@ -53,6 +53,12 @@ def test_health_overview_models_and_transactions(client):
     overview = client.get("/api/overview")
     assert overview.status_code == 200
     assert {"project", "environment", "model_status", "decision_counts"} <= set(overview.json())
+    hold_rows = main_module.store.transactions
+    expected_hold_amount = hold_rows.loc[
+        hold_rows["prototype_decision"].astype(str).str.upper() == "HOLD",
+        "amount",
+    ].sum()
+    assert overview.json()["amount_on_simulated_hold"] == pytest.approx(expected_hold_amount)
 
     models = client.get("/api/models")
     assert models.status_code == 200

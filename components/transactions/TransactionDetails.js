@@ -128,6 +128,12 @@ export default function TransactionDetails({
           Review actions are stored in this browser session only. They do not update the backend fixture, change its decision, authorize a payment, or block a real transaction.
         </p>
 
+        {manualReview?.label && (
+          <div className="mt-3 rounded-md border border-[#BAE6FD] bg-[#F0F9FF] px-3 py-2 text-xs">
+            Current session review status: <strong>{manualReview.label}</strong>
+          </div>
+        )}
+
         {manualReview?.history?.length > 0 && (
           <div className="mt-4 border-t border-[#F1F5F9] pt-3">
             <div className="mb-2 flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">

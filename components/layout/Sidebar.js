@@ -31,7 +31,7 @@ export default function Sidebar({
   onToggleCollapse,
   mobileOpen = false,
   onCloseMobile,
-  highRiskCount = 0,
+  investigationCount = 0,
   onOpenSettings,
   onOpenProfile,
   onOpenSystemStatus,
@@ -98,13 +98,19 @@ export default function Sidebar({
         {NAVIGATION_ITEMS.map((item) => {
           const Icon = NAV_ICONS[item.id] || LayoutDashboard;
           const active = activeView === item.id;
-          const showCount = item.id === 'investigations' && highRiskCount > 0;
+          const showCount = item.id === 'investigations' && investigationCount > 0;
+          const formattedInvestigationCount = investigationCount.toLocaleString('en-US');
 
           return (
             <button
               key={item.id}
               type="button"
               title={isCompact ? item.label : undefined}
+              aria-label={
+                item.id === 'investigations'
+                  ? `${item.label}, ${formattedInvestigationCount} open cases`
+                  : undefined
+              }
               onClick={() => {
                 onSelectView?.(item.id);
                 onCloseMobile?.();
@@ -124,7 +130,7 @@ export default function Sidebar({
                   <span className="flex-1 truncate text-left whitespace-nowrap">{item.label}</span>
                   {showCount && (
                     <span className="font-mono text-[11px] font-semibold tabular-nums text-[#DC2626]">
-                      {highRiskCount}
+                      {formattedInvestigationCount}
                     </span>
                   )}
                 </>

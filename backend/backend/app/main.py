@@ -219,7 +219,10 @@ def health(request: Request):
 
 @app.get("/api/overview")
 def overview():
-    return store.overview
+    return {
+        **store.overview,
+        "amount_on_simulated_hold": store.amount_on_simulated_hold,
+    }
 
 
 @app.get("/api/activity")

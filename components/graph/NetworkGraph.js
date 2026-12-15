@@ -106,7 +106,9 @@ function NetworkGraphInner({
       rawNodes
         .filter((node) => {
           if (clusterFilter === 'all') return true;
-          if (clusterFilter === 'high-risk') return node.data.riskTier === 'high-risk';
+          if (['normal', 'suspicious', 'high-risk'].includes(clusterFilter)) {
+            return node.data.riskTier === clusterFilter;
+          }
           return node.data.clusterId === clusterFilter;
         })
         .map((n) => n.id)
@@ -265,7 +267,7 @@ function NetworkGraphInner({
             Account-to-account transfer network highlighting suspected Cluster Alpha mule layering and Cluster Beta structuring paths.
           </p>
         </div>
-        <div className="font-mono text-xs tabular-nums text-[#64748B]">
+        <div data-testid="visible-graph-summary" className="font-mono text-xs tabular-nums text-[#64748B]">
           {nodes.length} accounts · {edges.length} directed transfers
         </div>
       </div>
